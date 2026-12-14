@@ -1,8 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { useNavigate } from 'react-router-dom';
-import { AnimatePresence, motion } from 'framer-motion';
-import { Search, FileText, Layers, BookOpen, Newspaper, CornerDownLeft, ArrowUpRight, Compass, Microscope, GraduationCap } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { allProjects } from '@/data/projects';
 import { publications } from '@/data/publications';
@@ -11,7 +9,7 @@ import { courses, institutionById } from '@/data/teaching';
 
 export const OPEN_PALETTE_EVENT = 'open-command-palette';
 
-type Group = 'Pages' | 'Case studies' | 'Projects' | 'Teaching' | 'Publications' | 'Press & links';
+type Group = 'Pages' | 'Case studies' | 'Projects' | 'Teaching' | 'Publications' | 'Press and links';
 
 interface Entry {
     id: string;
@@ -23,33 +21,24 @@ interface Entry {
     href?: string;
 }
 
-const groupIcons: Record<Group, typeof Search> = {
-    Pages: Compass,
-    'Case studies': Microscope,
-    Projects: Layers,
-    Teaching: GraduationCap,
-    Publications: BookOpen,
-    'Press & links': Newspaper,
-};
-
 const pages: [string, string, string][] = [
-    ['Home', '/', 'Overview, impact and featured story'],
-    ['Research', '/research', 'Active research and applied projects'],
-    ['Key Projects', '/projects', 'Platforms, AI, field systems, apps'],
-    ['Open Source', '/open-source', 'Extensions, npm packages, Spatial OS'],
+    ['Home', '/', 'Who I am and what I work on'],
+    ['Research', '/research', 'PhD research and earlier projects'],
+    ['Projects', '/projects', 'Build Change software and programmes'],
+    ['Open source', '/open-source', 'Browser extensions, npm package, Spatial OS'],
     ['Publications', '/publications', 'Papers, citations, BibTeX'],
-    ['Awards & Recognition', '/recognition', 'Call for Code, service, certifications'],
-    ['Academic Profile', '/academic', 'Teaching at AUAF, Dalhousie and UoPeople'],
-    ['Blog', '/blog', 'Articles and writing'],
+    ['Awards and service', '/recognition', 'Call for Code, conference service, certification'],
+    ['Teaching', '/academic', 'Courses at AUAF, Dalhousie and UoPeople'],
+    ['Writing', '/blog', 'Articles'],
     ['CV', '/cv', 'Experience and education'],
-    ['Contact', '/contact', 'Email and social links'],
+    ['Contact', '/contact', 'Email and profiles'],
 ];
 
 const caseStudies: [string, string, string][] = [
-    ['ar-narratives', 'Locative AR Narratives', 'HoloLens 2 · ICIDS 2025 · 48 participants'],
-    ['pd3r', 'PD3R', 'AI retrofit triage · Call for Code 2018, 2nd place'],
-    ['isac-simo', 'ISAC-SIMO', 'Construction QA with ML · Linux Foundation'],
-    ['bctap', 'BCtap Platform', 'Resilient housing at scale · 26+ countries'],
+    ['ar-narratives', 'Locative AR narratives', 'HoloLens 2, ICIDS 2025, 48 participants'],
+    ['pd3r', 'PD3R', 'Retrofit assessment from photos, second place in Call for Code 2018'],
+    ['isac-simo', 'ISAC-SIMO', 'Construction quality checks with machine learning, Linux Foundation'],
+    ['bctap', 'BCtap', 'Housing programme platform used in 26+ countries'],
 ];
 
 function buildIndex(): Entry[] {
@@ -60,7 +49,7 @@ function buildIndex(): Entry[] {
             id: `project-${p.id}`,
             group: 'Projects' as const,
             title: p.title,
-            subtitle: `${p.role} · ${p.location} · ${p.period}`,
+            subtitle: `${p.role}, ${p.location}, ${p.period}`,
             to: p.caseStudy ? `/research/${p.caseStudy}` : '/projects',
             haystack: [p.title, p.role, p.location, p.desc, ...p.tags, ...p.countries].join(' '),
         })),
@@ -68,7 +57,7 @@ function buildIndex(): Entry[] {
             id: `pub-${p.id}`,
             group: 'Publications' as const,
             title: p.title,
-            subtitle: `${p.venue} · ${p.year}`,
+            subtitle: `${p.venue}, ${p.year}`,
             href: p.doi ? `https://doi.org/${p.doi}` : undefined,
             to: p.doi ? undefined : '/publications',
             haystack: [p.title, p.venue, p.abstract, ...p.authors].join(' '),
@@ -77,15 +66,15 @@ function buildIndex(): Entry[] {
             id: `course-${c.id}`,
             group: 'Teaching' as const,
             title: c.title,
-            subtitle: `${institutionById[c.institution].short}${c.code ? ` ${c.code}` : ''} · ${c.term} · ${c.role}`,
+            subtitle: `${institutionById[c.institution].short}${c.code ? ` ${c.code}` : ''}, ${c.term}, ${c.role}`,
             to: '/academic',
             haystack: [c.title, c.code ?? '', c.description, ...c.topics, institutionById[c.institution].name].join(' '),
         })),
         ...links.map((l) => ({
             id: `link-${l.id}`,
-            group: 'Press & links' as const,
+            group: 'Press and links' as const,
             title: l.title,
-            subtitle: [l.publisher, formatLinkDate(l.date)].filter(Boolean).join(' · '),
+            subtitle: [l.publisher, formatLinkDate(l.date)].filter(Boolean).join(', '),
             href: l.url,
             haystack: [l.title, l.publisher, l.summary, ...l.highlights].join(' '),
         })),
@@ -93,7 +82,7 @@ function buildIndex(): Entry[] {
 }
 
 // Prefer on-site destinations over outbound links when matches are otherwise equal.
-const groupWeight: Record<Group, number> = { Pages: 3, 'Case studies': 3, Projects: 2, Teaching: 2, Publications: 1, 'Press & links': 0 };
+const groupWeight: Record<Group, number> = { Pages: 3, 'Case studies': 3, Projects: 2, Teaching: 2, Publications: 1, 'Press and links': 0 };
 
 function search(index: Entry[], query: string): Entry[] {
     const tokens = query.toLowerCase().split(/\s+/).filter(Boolean);
@@ -173,95 +162,67 @@ export default function CommandPalette() {
 
     let lastGroup: Group | null = null;
 
+    if (!open) return null;
+
     return createPortal(
-        <AnimatePresence>
-            {open && (
-                <motion.div
-                    className="fixed inset-0 z-[90] flex items-start justify-center px-4 pt-[12vh] bg-charcoal-950/40 backdrop-blur-sm"
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    exit={{ opacity: 0 }}
-                    transition={{ duration: 0.15 }}
-                    onMouseDown={(e) => { if (e.target === e.currentTarget) setOpen(false); }}
-                >
-                    <motion.div
-                        role="dialog"
-                        aria-modal="true"
-                        aria-label="Search the site"
-                        className="w-full max-w-2xl rounded-3xl bg-white shadow-2xl border border-sand-200 overflow-hidden"
-                        initial={{ opacity: 0, y: -12, scale: 0.98 }}
-                        animate={{ opacity: 1, y: 0, scale: 1 }}
-                        exit={{ opacity: 0, y: -12, scale: 0.98 }}
-                        transition={{ duration: 0.18 }}
-                    >
-                        <div className="flex items-center gap-3 px-5 border-b border-sand-100">
-                            <Search size={20} className="text-charcoal-400 shrink-0" />
-                            <input
-                                ref={inputRef}
-                                value={query}
-                                onChange={(e) => setQuery(e.target.value)}
-                                onKeyDown={onInputKey}
-                                placeholder="Search projects, courses, papers…"
-                                className="flex-1 py-4 text-base bg-transparent focus:outline-none text-charcoal-900 placeholder:text-charcoal-400"
-                                role="combobox"
-                                aria-expanded="true"
-                                aria-controls="palette-results"
-                                aria-activedescendant={results[active] ? `palette-${results[active].id}` : undefined}
-                            />
-                            <kbd className="hidden sm:inline text-[10px] font-mono px-1.5 py-0.5 rounded border border-sand-200 text-charcoal-400">Esc</kbd>
-                        </div>
+        <div
+            className="fixed inset-0 z-[90] flex items-start justify-center px-4 pt-[12vh] bg-ink/40"
+            onMouseDown={(e) => { if (e.target === e.currentTarget) setOpen(false); }}
+        >
+            <div role="dialog" aria-modal="true" aria-label="Search the site" className="w-full max-w-2xl rounded-md bg-white shadow-xl ring-1 ring-rule overflow-hidden">
+                <div className="flex items-center gap-3 px-5 border-b border-rule">
+                    <label htmlFor="palette-input" className="text-sm text-charcoal-500 shrink-0">Search</label>
+                    <input
+                        id="palette-input"
+                        ref={inputRef}
+                        value={query}
+                        onChange={(e) => setQuery(e.target.value)}
+                        onKeyDown={onInputKey}
+                        placeholder="Projects, courses, papers"
+                        className="flex-1 py-4 text-base bg-transparent focus:outline-none text-ink placeholder:text-charcoal-400"
+                        role="combobox"
+                        aria-expanded="true"
+                        aria-controls="palette-results"
+                        aria-activedescendant={results[active] ? `palette-${results[active].id}` : undefined}
+                    />
+                    <button onClick={() => setOpen(false)} className="text-sm text-charcoal-500 hover:text-ink">Close</button>
+                </div>
 
-                        <ul id="palette-results" ref={listRef} role="listbox" className="max-h-[55vh] overflow-y-auto py-2">
-                            {results.length === 0 && (
-                                <li className="px-5 py-10 text-center text-sm text-charcoal-500">No matches for “{query}”.</li>
-                            )}
-                            {results.map((entry, i) => {
-                                const header = entry.group !== lastGroup ? entry.group : null;
-                                lastGroup = entry.group;
-                                const Icon = groupIcons[entry.group];
-                                return (
-                                    <li key={entry.id}>
-                                        {header && (
-                                            <p className="px-5 pt-3 pb-1 text-[10px] font-bold uppercase tracking-widest text-charcoal-400">{header}</p>
-                                        )}
-                                        <button
-                                            id={`palette-${entry.id}`}
-                                            data-index={i}
-                                            role="option"
-                                            aria-selected={i === active}
-                                            onMouseMove={() => setActive(i)}
-                                            onClick={() => choose(entry)}
-                                            className={cn('w-full flex items-center gap-3 px-5 py-2.5 text-left transition-colors', i === active ? 'bg-teal-50' : 'hover:bg-sand-50')}
-                                        >
-                                            <span className={cn('shrink-0 w-8 h-8 rounded-lg flex items-center justify-center', i === active ? 'bg-teal-600 text-white' : 'bg-sand-100 text-charcoal-500')}>
-                                                <Icon size={16} />
-                                            </span>
-                                            <span className="min-w-0 flex-1">
-                                                <span className="block text-sm font-semibold text-charcoal-900 truncate">{entry.title}</span>
-                                                {entry.subtitle && <span className="block text-xs text-charcoal-500 truncate">{entry.subtitle}</span>}
-                                            </span>
-                                            {entry.href ? (
-                                                <ArrowUpRight size={16} className="shrink-0 text-charcoal-400" />
-                                            ) : i === active ? (
-                                                <CornerDownLeft size={14} className="shrink-0 text-teal-600" />
-                                            ) : (
-                                                <FileText size={14} className="shrink-0 text-transparent" />
-                                            )}
-                                        </button>
-                                    </li>
-                                );
-                            })}
-                        </ul>
+                <ul id="palette-results" ref={listRef} role="listbox" aria-label="Results" className="max-h-[55vh] overflow-y-auto py-2">
+                    {results.length === 0 && (
+                        <li className="px-5 py-10 text-sm text-charcoal-600">Nothing on the site matches “{query}”. Try a shorter word.</li>
+                    )}
+                    {results.map((entry, i) => {
+                        const header = entry.group !== lastGroup ? entry.group : null;
+                        lastGroup = entry.group;
+                        return (
+                            <li key={entry.id} role="presentation">
+                                {header && <p className="px-5 pt-3 pb-1 text-xs font-semibold text-charcoal-500">{header}</p>}
+                                <button
+                                    id={`palette-${entry.id}`}
+                                    data-index={i}
+                                    role="option"
+                                    aria-selected={i === active}
+                                    onMouseMove={() => setActive(i)}
+                                    onClick={() => choose(entry)}
+                                    className={cn('w-full flex items-baseline gap-3 px-5 py-2 text-left border-l-2', i === active ? 'bg-sand-50 border-teal-600' : 'border-transparent')}
+                                >
+                                    <span className="min-w-0 flex-1">
+                                        <span className="block text-sm font-semibold text-ink truncate">{entry.title}</span>
+                                        {entry.subtitle && <span className="block text-xs text-charcoal-500 truncate">{entry.subtitle}</span>}
+                                    </span>
+                                    {entry.href && <span className="shrink-0 text-xs text-charcoal-500">Opens in a new tab</span>}
+                                </button>
+                            </li>
+                        );
+                    })}
+                </ul>
 
-                        <div className="hidden sm:flex items-center gap-4 px-5 py-2.5 border-t border-sand-100 text-[11px] text-charcoal-400">
-                            <span><kbd className="font-mono">↑↓</kbd> navigate</span>
-                            <span><kbd className="font-mono">↵</kbd> open</span>
-                            <span className="ml-auto">{index.length} items indexed</span>
-                        </div>
-                    </motion.div>
-                </motion.div>
-            )}
-        </AnimatePresence>,
+                <p className="hidden sm:block px-5 py-2.5 border-t border-rule text-xs text-charcoal-500">
+                    Use the arrow keys to move, Enter to open, Esc to close.
+                </p>
+            </div>
+        </div>,
         document.body,
     );
 }

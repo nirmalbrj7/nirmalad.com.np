@@ -15,7 +15,7 @@ export default function LiteYouTube({ videoId, title, poster, duration, classNam
     const [playing, setPlaying] = useState(false);
 
     return (
-        <div className={cn('relative aspect-video rounded-2xl overflow-hidden bg-charcoal-950 shadow-xl', className)}>
+        <div className={cn('relative aspect-video rounded-sm overflow-hidden bg-charcoal-950', className)}>
             {playing ? (
                 <iframe
                     className="absolute inset-0 w-full h-full"
@@ -31,16 +31,15 @@ export default function LiteYouTube({ videoId, title, poster, duration, classNam
                     className="group absolute inset-0 w-full h-full text-left"
                     aria-label={`Play video: ${title}`}
                 >
-                    <img src={poster} alt="" className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" loading="lazy" />
-                    <div className="absolute inset-0 bg-gradient-to-t from-charcoal-950/90 via-charcoal-950/20 to-transparent" />
-                    <span className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 flex items-center justify-center w-16 h-16 md:w-20 md:h-20 rounded-full bg-white/95 text-coral-500 shadow-2xl transition-transform duration-300 group-hover:scale-110">
-                        <Play size={30} className="ml-1" fill="currentColor" />
-                        <span className="absolute inset-0 rounded-full border-2 border-white/60 animate-ping" />
+                    <img src={poster} alt="" className="absolute inset-0 w-full h-full object-cover" loading="lazy" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-charcoal-950/85 via-transparent to-transparent" />
+                    <span className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 flex items-center justify-center w-14 h-14 md:w-16 md:h-16 rounded-full bg-white text-ink group-hover:bg-teal-600 group-hover:text-white transition-colors">
+                        <Play size={24} className="ml-1" fill="currentColor" />
                     </span>
                     <span className="absolute left-4 right-4 bottom-4 flex items-end justify-between gap-3 text-white">
-                        <span className="font-display font-semibold text-sm md:text-base leading-snug drop-shadow">{title}</span>
+                        <span className="font-semibold text-sm md:text-base leading-snug">{title}</span>
                         {duration && (
-                            <span className="shrink-0 px-2 py-0.5 rounded-md bg-black/70 text-xs font-mono">{duration}</span>
+                            <span className="shrink-0 px-2 py-0.5 rounded-sm bg-black/70 text-xs tabular-nums">{duration}</span>
                         )}
                     </span>
                 </button>
