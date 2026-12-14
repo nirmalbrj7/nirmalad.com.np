@@ -32,14 +32,14 @@ const tools: Tool[] = [
     {
         id: 'quiktoolbox',
         name: 'QuikToolbox',
-        description: '250+ privacy-first utility tools',
-        fullDescription: 'A modern utility hub of 250+ free, privacy-first tools: PDF editing, universal image conversion, bulk URL opening, live time-zone conversion, developer utilities and games. Everything runs client-side in the browser, with no data collection.',
+        description: 'Browser-based tools for everyday tasks',
+        fullDescription: 'Edit PDFs, convert images, look up time zones, and work with developer formats. Many tools process inputs locally; network lookups and site services may contact external providers.',
         icon: Layers,
         gradient: 'from-coral-500 to-coral-600',
         tags: ['Web Utilities', 'Privacy First', 'Client-side'],
         links: [{ icon: Globe, label: 'Visit quiktoolbox.com', url: 'https://quiktoolbox.com', primary: true }],
         stats: [
-            { label: 'Tools', value: '250+' },
+            { label: 'Format', value: 'Web app' },
             { label: 'Processing', value: 'In-browser' },
         ],
         year: '2022',
@@ -71,7 +71,7 @@ const tools: Tool[] = [
         id: 'nepali-date',
         name: 'Nepali Date Engine',
         description: 'BS ↔ AD conversion with Tithi support',
-        fullDescription: 'A standalone, zero-dependency TypeScript engine for Bikram Sambat ↔ Gregorian conversion with a full Panchang (Tithi) engine and festival tracking, covering 1970–2090 BS (1913–2033 AD). Also served as a public web API on Cloudflare Workers.',
+        fullDescription: 'A standalone, zero-dependency TypeScript engine for Bikram Sambat ↔ Gregorian conversion with Panchang details and festival data, covering 1970–2090 BS. Also served as a public web API on Cloudflare Workers.',
         icon: Globe,
         gradient: 'from-amber-500 to-coral-500',
         tags: ['TypeScript', 'npm', 'Localization'],
@@ -81,8 +81,7 @@ const tools: Tool[] = [
             { icon: Globe, label: 'Web API', url: 'https://nepalidate.quiktoolbox.com' },
         ],
         stats: [
-            { label: 'Version', value: '1.0.0' },
-            { label: 'Coverage', value: '120 yrs' },
+            { label: 'Coverage', value: '1970–2090 BS' },
         ],
         year: '2026',
         status: 'active',
@@ -132,11 +131,11 @@ const tools: Tool[] = [
         id: 'easyapply',
         name: 'EasyApplyFill',
         description: 'Fill job applications from your profile',
-        fullDescription: 'A privacy-focused, local-first extension that fills long job-application forms across platforms from your saved professional profile. Your data never leaves the browser.',
+        fullDescription: 'A browser extension concept for reusing saved profile details when filling job applications. A public release is not verified.',
         icon: Zap,
         gradient: 'from-sand-400 to-sand-500',
         tags: ['Extension', 'Automation', 'Local-first'],
-        links: [{ icon: Github, label: 'GitHub', url: 'https://github.com/nirmalbrj7/EasyApplyFill' }],
+        links: [],
         stats: [{ label: 'Status', value: 'In development' }],
         year: '2026',
         status: 'coming-soon',
@@ -164,11 +163,11 @@ const contributions = [
 
 const experiments = [
     { name: 'Hololens2-HandInteraction', desc: 'Hand-tracking interaction studies on HoloLens 2 (Unity, MRTK).', lang: 'C#', url: 'https://github.com/nirmalbrj7/Hololens2-HandInteraction' },
-    { name: 'hololens-PullPush', desc: 'Pull/push manipulation using hands on HoloLens 2.', lang: 'C++', url: 'https://github.com/nirmalbrj7/hololens-PullPush' },
+    { name: 'hololens-PullPush', desc: 'Pull/push manipulation using hands on HoloLens 2.', lang: 'Unity', url: 'https://github.com/nirmalbrj7/hololens-PullPush' },
     { name: 'Hololens-QR-Read', desc: 'QR code reading on HoloLens with Unity 2019 and MRTK 2.5.1.', lang: 'C#', url: 'https://github.com/nirmalbrj7/Hololens-QR-Read' },
     { name: 'EasySharedSpace', desc: 'Simple multiplayer shared spatial space for Unity.', lang: 'C#', url: 'https://github.com/nirmalbrj7/EasySharedSpace' },
-    { name: 'clipboard-intelligence', desc: 'Privacy-first clipboard organiser for Chrome and Edge.', lang: 'JS', url: 'https://github.com/nirmalbrj7/clipboard-intelligence' },
-    { name: 'daily-quotes', desc: 'Zero-dependency static daily-quote library for JS/TS.', lang: 'TS', url: 'https://github.com/nirmalbrj7/daily-quotes' },
+    { name: 'clipboard-intelligence', desc: 'Planned clipboard organizer for Chrome and Edge.', lang: 'JS', url: 'https://github.com/nirmalbrj7/clipboard-intelligence' },
+    { name: 'daily-quotes', desc: 'Planned static daily-quote library for JavaScript and TypeScript.', lang: 'TS', url: 'https://github.com/nirmalbrj7/daily-quotes' },
 ];
 
 interface Repo { name: string; description: string | null; html_url: string; language: string | null; pushed_at: string; stargazers_count: number; fork: boolean }
@@ -216,7 +215,7 @@ export default function OpenSource() {
                     <p className="text-lg md:text-xl text-charcoal-600 leading-relaxed">
                         Tools I build and publish: browser extensions in the Chrome Web Store, packages on npm, a
                         spatial-computing platform, and contributions to Linux Foundation–hosted humanitarian projects.
-                        Tap any product image to see it full size.
+                        Open a project for its details, documentation and available images.
                     </p>
                 </AnimatedSection>
 
@@ -225,7 +224,7 @@ export default function OpenSource() {
                     <AnimatedSection>
                         <div className="flex items-center gap-3 mb-8">
                             <Layers size={20} className="text-teal-600" />
-                            <h2 className="text-xl font-bold text-charcoal-900">Published tools</h2>
+                            <h2 className="text-xl font-bold text-charcoal-900">Tools and platforms</h2>
                             <span className="ml-auto text-sm text-charcoal-500">{tools.length} projects</span>
                         </div>
                     </AnimatedSection>
@@ -252,9 +251,9 @@ export default function OpenSource() {
                             <AnimatedSection key={c.name}>
                                 <div className="h-full rounded-3xl bg-white border-2 border-sand-200 hover:border-teal-200 p-6 md:p-8 transition-colors flex flex-col">
                                     <p className="text-xs font-bold uppercase tracking-widest text-teal-700 mb-1">{c.org}</p>
-                                    <a href={c.url} target="_blank" rel="noopener noreferrer" className="group inline-flex items-center gap-2 text-2xl font-display font-bold text-charcoal-900 hover:text-teal-700 mb-1">
-                                        {c.name} <ExternalLink size={18} className="text-teal-500" />
-                                    </a>
+                                    <Link to={`/projects/${c.name.toLowerCase()}`} className="group inline-flex items-center gap-2 text-2xl font-display font-bold text-charcoal-900 hover:text-teal-700 mb-1">
+                                        {c.name} <ArrowRight size={18} aria-hidden="true" className="text-teal-500" />
+                                    </Link>
                                     <p className="text-sm font-semibold text-coral-600 mb-3">{c.role}</p>
                                     <p className="text-charcoal-600 text-sm leading-relaxed mb-5">{c.desc}</p>
                                     <RelatedLinks ids={c.links} className="mt-auto" />
@@ -312,19 +311,19 @@ export default function OpenSource() {
                         <AnimatedSection>
                             <div className="flex items-center gap-3 mb-2">
                                 <Glasses size={20} className="text-coral-500" />
-                                <h2 className="text-xl font-bold text-charcoal-900">XR & lab experiments</h2>
+                                <h2 className="text-xl font-bold text-charcoal-900">Prototypes and small projects</h2>
                             </div>
-                            <p className="text-sm text-charcoal-500 mb-6">Small prototypes behind my mixed-reality research.</p>
+                            <p className="text-sm text-charcoal-500 mb-6">Mixed-reality prototypes and smaller tools in development.</p>
                         </AnimatedSection>
                         <div className="grid sm:grid-cols-2 gap-3">
                             {experiments.map((x) => (
-                                <a key={x.name} href={x.url} target="_blank" rel="noopener noreferrer" className="group rounded-2xl bg-white/80 border border-sand-200 hover:border-coral-300 hover:shadow-md p-4 transition-all">
+                                <Link key={x.name} to={`/projects/${x.name.toLowerCase()}`} className="group rounded-2xl bg-white/80 border border-sand-200 hover:border-coral-300 hover:shadow-md p-4 transition-all">
                                     <span className="flex items-center justify-between gap-2 mb-1">
                                         <span className="font-mono text-xs font-semibold text-charcoal-900 group-hover:text-coral-600 truncate">{x.name}</span>
                                         <span className="shrink-0 text-[10px] font-bold px-1.5 py-0.5 rounded bg-sand-100 text-charcoal-500">{x.lang}</span>
                                     </span>
                                     <span className="block text-xs text-charcoal-500 leading-relaxed">{x.desc}</span>
-                                </a>
+                                </Link>
                             ))}
                         </div>
                     </div>
@@ -449,7 +448,7 @@ function ToolCard({ tool, gallery }: { tool: Tool; gallery: Tool[] }) {
                     </div>
 
                     <div className="flex flex-wrap gap-2">
-                        {tool.id === 'blanktab' && <Link to="/projects/blanktab" className="inline-flex items-center gap-1.5 rounded-xl bg-sand-100 px-3 py-2 text-xs font-semibold text-charcoal-700 hover:bg-sand-200">Project details <ArrowRight size={14} aria-hidden="true" /></Link>}
+                        <Link to={`/projects/${tool.id}`} aria-label={`Project details: ${tool.name}`} className="inline-flex min-h-11 items-center gap-1.5 rounded-xl bg-sand-100 px-3 py-2 text-xs font-semibold text-charcoal-800 hover:bg-sand-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-teal-700">Project details <ArrowRight size={14} aria-hidden="true" /></Link>
                         {tool.links.map((link) => (
                             <a
                                 key={link.url}
