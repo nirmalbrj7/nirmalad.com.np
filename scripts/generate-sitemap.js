@@ -15,6 +15,8 @@ const routes = [
     '/academic',
     '/publications',
     '/projects',
+    '/projects/blanktab',
+    '/projects/blanktab/privacy/',
     '/open-source',
     '/blog',
     '/recognition',
