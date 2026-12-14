@@ -16,6 +16,7 @@ const Contact = lazy(() => import('./pages/Contact'));
 const CV = lazy(() => import('./pages/CV'));
 const OpenSource = lazy(() => import('./pages/OpenSource'));
 const Research = lazy(() => import('./pages/Research'));
+const ProjectDetail = lazy(() => import('./pages/ProjectDetail'));
 const ResearchDetail = lazy(() => import('./pages/ResearchDetail'));
 
 const PageFallback = () => (
@@ -67,6 +68,7 @@ function AnimatedRoutes() {
                 <Route path="/academic" element={<PageTransition><Academic /></PageTransition>} />
                 <Route path="/publications" element={<PageTransition><Publications /></PageTransition>} />
                 <Route path="/projects" element={<PageTransition><KeyProjects /></PageTransition>} />
+                <Route path="/projects/:projectId" element={<PageTransition><ProjectDetail /></PageTransition>} />
                 <Route path="/blog" element={<PageTransition><Blog /></PageTransition>} />
                 <Route path="/recognition" element={<PageTransition><Recognition /></PageTransition>} />
                 <Route path="/contact" element={<PageTransition><Contact /></PageTransition>} />

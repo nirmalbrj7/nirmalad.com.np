@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BlankTab Privacy Policy | Nirmal Adhikari</title>
+<link rel="canonical" href="https://nirmalad.com.np/projects/blanktab/privacy/">
+<style>
+body{margin:0;background:#f7f8f5;color:#162520;font:1rem/1.65 system-ui,sans-serif}main{max-width:46rem;margin:auto;padding:2.5rem 1.15rem 4rem}h1,h2{line-height:1.2}h1{font-size:clamp(2rem,6vw,3rem);margin-bottom:.25rem}h2{margin-top:2rem}a{color:#065d51;text-underline-offset:.2em}a:focus-visible{outline:2px solid #065d51;outline-offset:4px}li{margin-block:.65em}code{overflow-wrap:anywhere}
+</style>
+<main>
+<a href="/projects/blanktab">BlankTab project</a>
+<h1>BlankTab privacy policy</h1>
+<p>Updated December 14, 2026 · Applies to BlankTab 1.1.0</p>
+<h2>What BlankTab does</h2>
+<p>BlankTab replaces the browser’s new-tab page in Chrome and Microsoft Edge. It does not require an account and has no built-in ads, analytics or tracking SDK. It does not read your browsing history, inspect pages you visit or read email. Inbox shortcuts open the provider’s own website; BlankTab does not request mailbox access, handle passwords or receive sign-in tokens.</p>
+<h2>Browser storage and sync</h2>
+<p>BlankTab uses browser extension sync storage for widget layout, themes, notes, to-dos, bookmarks, clocks, countdowns and saved weather locations. If your browser is signed in and extension sync is enabled, the browser can sync this data across devices. Notes, tasks, bookmarks, clocks and countdowns are not sent to widget data providers.</p>
+<h2>Online widgets</h2>
+<ul>
+<li><strong>Nepali calendar:</strong> Requests the current Nepali date from <code>nepalidate.quiktoolbox.com</code> without sending saved widget input.</li>
+<li><strong>Dictionary:</strong> Gets an automatically selected English word from <code>random-word-api.herokuapp.com</code> and looks that word up at <code>api.dictionaryapi.dev</code>. It does not submit typed or saved text.</li>
+<li><strong>Daily quote:</strong> Requests a quote from <code>dummyjson.com</code> when the quote widget is used.</li>
+</ul>
+<p>The calendar and dictionary initialize by default on a fresh dashboard.</p>
+<h2>Weather and location</h2>
+<p>The weather widget sends forecast coordinates to <code>api.open-meteo.com</code>. This can be the default Kathmandu location, a saved city or a location you choose. Typing and searching for a city sends the query to <code>geocoding-api.open-meteo.com</code>.</p>
+<p>When you select <strong>My Loc</strong>, BlankTab attempts to obtain your location with your browser’s permission. It sends coordinates to Open-Meteo for a forecast and to <code>api.bigdatacloud.net</code> to label the location. If browser location is denied or unavailable, it contacts <code>ipapi.co</code> to estimate location from your IP address. The selected city or coordinates are saved in sync storage. Use city search instead of My Loc to avoid the device and IP location lookup.</p>
+<h2>Sharing and retention</h2>
+<p>Widget services receive the parameters described above through HTTPS and may receive ordinary connection information such as your IP address. Those services handle requests under their own policies. BlankTab does not sell your data or use it for advertising. Saved preferences remain in browser-managed storage until you change or clear them.</p>
+<h2>Your controls and contact</h2>
+<p>Remove an online widget to stop its widget requests. Use your browser’s extension and sync controls to manage your saved data. Removing BlankTab from one device does not necessarily delete synced copies. For privacy questions, email <a href="mailto:contact@nirmalad.com.np">contact@nirmalad.com.np</a>.</p>
+<h2>Chrome Web Store Limited Use</h2>
+<p>BlankTab’s use of information received from Google APIs will adhere to the <a href="https://developer.chrome.com/docs/webstore/program-policies/policies">Chrome Web Store User Data Policy</a>, including the Limited Use requirements.</p>
+</main>
+</html>

@@ -91,7 +91,7 @@ const tools: Tool[] = [
         id: 'blanktab',
         name: 'BlankTab',
         description: 'A calm, private new-tab dashboard',
-        fullDescription: 'Replaces the browser\'s new tab with a distraction-free dashboard of widgets (to-dos, notes, clock, quick links, reminders, weather, Nepali date and a daily quote). All data stays in local browser storage.',
+        fullDescription: 'Replaces the browser\'s new tab with a distraction-free dashboard of widgets (to-dos, notes, clock, quick links, reminders, weather, Nepali date and a daily quote). Preferences use browser storage and eligible settings can sync. Online widgets use specific data providers.',
         icon: Sparkles,
         gradient: 'from-teal-500 to-teal-600',
         tags: ['Browser Extension', 'Productivity', 'Local-first'],
@@ -101,7 +101,7 @@ const tools: Tool[] = [
             { icon: Github, label: 'GitHub', url: 'https://github.com/nirmalbrj7/BlankTab' },
         ],
         stats: [
-            { label: 'Version', value: '1.0' },
+            { label: 'Source version', value: '1.1.0' },
             { label: 'Stores', value: 'Chrome · Edge' },
         ],
         year: '2026',
@@ -449,6 +449,7 @@ function ToolCard({ tool, gallery }: { tool: Tool; gallery: Tool[] }) {
                     </div>
 
                     <div className="flex flex-wrap gap-2">
+                        {tool.id === 'blanktab' && <Link to="/projects/blanktab" className="inline-flex items-center gap-1.5 rounded-xl bg-sand-100 px-3 py-2 text-xs font-semibold text-charcoal-700 hover:bg-sand-200">Project details <ArrowRight size={14} aria-hidden="true" /></Link>}
                         {tool.links.map((link) => (
                             <a
                                 key={link.url}
