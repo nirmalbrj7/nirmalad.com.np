@@ -2,7 +2,7 @@
 
 ## Project Overview
 
-This is a personal portfolio website for Nirmal Adhikari, a researcher, educator, and technology leader focused on resilient systems, immersive computing, and human-centered design. The site is built as a modern React SPA (Single Page Application) with rich interactive visualizations and 3D elements.
+This is a personal portfolio website for Nirmal Adhikari, a researcher, educator, and technology leader focused on resilient systems, immersive computing, and human-centered design. The site is a React single-page app with a quiet, text-first design: an academic homepage, not a product landing page.
 
 **Live Site**: https://nirmalad.com.np
 
@@ -15,14 +15,8 @@ This is a personal portfolio website for Nirmal Adhikari, a researcher, educator
 
 ### Styling & UI
 - **Tailwind CSS 3** - Utility-first CSS framework
-- **Framer Motion** - Animation library for React
-- **Lucide React** - Icon library
-
-### 3D & Visualization
-- **Three.js 0.160.0** - 3D graphics library
-- **@react-three/fiber** - React renderer for Three.js
-- **@react-three/drei** - Useful helpers for react-three-fiber
-- **D3.js** - Data visualization library (for research network graph)
+- **Framer Motion** - Used only by the photo lightbox
+- **Lucide React** - A few functional icons (menu, close, play)
 
 ### Routing
 - **React Router DOM v6** - Client-side routing
@@ -131,40 +125,33 @@ npm run deploy
 - Props interfaces defined inline or at top of file
 - Use `React.FC` pattern implicitly (no explicit typing needed)
 
-### Styling Conventions
-- Tailwind utility classes for all styling
-- Custom utility classes defined in `src/index.css` under `@layer utilities`
-- Common patterns:
-  - `.glass` - Glassmorphism effect (blur + translucent white)
-  - `.glass-dark` - Dark glassmorphism variant
-  - `.surface-card` - Card surface styling
-  - `.text-gradient` - Gradient text effect
-  - `.bg-grid` - Grid background pattern
-  - `.bg-radial-sheen` - Radial gradient overlay
+### Design system
+The look is a cool "field notebook": paper-coloured background, ink text, hairline rules,
+and one survey-blue accent. Keep it quiet so the work and the photos carry the page.
 
-### Color Palette (Tailwind Config)
-- `midnight-950` - Primary dark background
-- `cream-50` - Primary light background
-- `royal-*` - Accent color (indigo/purple tones)
-- Custom colors defined in `tailwind.config.js`
+- Colours (`tailwind.config.js`): `paper` #F7F8F6 background, `ink` #1B2430 text, `rule` #D9DEDD
+  lines. The old scale names are remapped: `teal-*` is the survey blue accent (links, focus),
+  `coral-*` is moss green (awards, small highlights), `sand-*` cool greys, `charcoal-*` the ink scale.
+- Type: Schibsted Grotesk for headings and interface, Source Serif 4 for reading text
+  (`.prose-body`). Sentence case everywhere; no all-caps labels.
+- Layout primitives in `src/components/ui/Page.tsx`: `PageHeader`, `Section` (heading in a left
+  column, content on the right, hairline above), `Row` (dates in a narrow meta column), `Facts`.
+  Build new pages from these instead of cards.
+- Components in `src/index.css`: `.link`, `.prose-body`, `.btn-solid`, `.btn-line`, `.panel`.
+- Motion: one moment only, the anchored label drawn on the home photo (`AnchoredPhoto`).
+  `prefers-reduced-motion` turns it off. Don't add entrance animations, count-ups, parallax,
+  tilt, marquees or blobs.
+- Avoid: gradients, glass/blur panels, identical rounded cards, middot-joined meta strings,
+  arrows appended to link text, self-rated skill bars, slogans.
 
-### Fonts
-- **Fraunces** - Display/serif font (headings)
-- **Space Grotesk** - Sans-serif font (body text)
-- **JetBrains Mono** - Monospace font (code)
-
-### Animation Guidelines
-- Use Framer Motion for React animations
-- Standard animation props:
-  - `initial={{ opacity: 0, y: 20 }}`
-  - `animate={{ opacity: 1, y: 0 }}`
-  - `whileHover={{ y: -8 }}` for hover lift effects
-  - `whileInView` for scroll-triggered animations
-- Page transitions use blur + slide effect
+### Writing on the site
+- Plain first person, short sentences, the specific fact over the impressive word.
+- Use "2023 to now" rather than "2023 – Present".
+- Never add a claim about Nirmal that a source in `src/data` or a linked page doesn't support.
 
 ## Testing Instructions
 
-This project does not have automated test suites configured. Testing is manual:
+Run `node --test tests/*.test.mjs` (checks the open-source project catalogue). Everything else is manual:
 
 1. **Development Testing**:
    ```bash
@@ -207,10 +194,7 @@ This runs `npm run build` then uses Wrangler CLI to deploy the `dist` folder.
 
 ## Key Dependencies Notes
 
-- **Three.js @ 0.160.0** - Pinned version for stability with @react-three/fiber
-- **@react-three/drei @ 9.99.0** - Pinned for compatibility
-- **Framer Motion** - Primary animation library, use for all motion effects
-- **D3.js** - Used only in ResearchGraph component for force-directed graph
+- **Framer Motion** - Only the lightbox uses it; don't reach for it for page decoration
 
 ## Security Considerations
 
@@ -223,7 +207,7 @@ This runs `npm run build` then uses Wrangler CLI to deploy the `dist` folder.
 
 ### Adding a New Page
 1. Create component in `src/pages/NewPage.tsx`
-2. Add route in `src/App.tsx` with PageTransition wrapper
+2. Add a route in `src/App.tsx` wrapped in `Page`, and a title in the `titles` map
 3. Add nav item in `src/components/layout/Navbar.tsx`
 4. Update sitemap in `scripts/generate-sitemap.js`
 5. Run `npm run generate-sitemap`
@@ -231,7 +215,7 @@ This runs `npm run build` then uses Wrangler CLI to deploy the `dist` folder.
 ### Adding a New Component
 1. Create in appropriate `src/components/` subdirectory
 2. Use `cn()` utility from `@/lib/utils` for conditional class merging
-3. Follow existing animation patterns with Framer Motion
+3. Use the layout primitives in `components/ui/Page.tsx`
 
 ### Modifying Styles
 1. Global styles go in `src/index.css`
@@ -253,16 +237,13 @@ There is no separate press page: links live next to the project they describe.
 ### Interactive Building Blocks
 - `LightboxProvider` / `useLightbox()` + `photoToItem()`: full-screen photo viewer with credits
 - `PhotoGallery`, `VideoShelf`, `RelatedLinks` (pills or list): media UI in `components/media`
-- `WorldImpactMap`: lazy-loaded; places, roles and routes are defined at the top of the file
 - `CommandPalette`: site search on Ctrl/Cmd+K or `/`; indexes pages, projects, courses, papers, links
 - Pages are lazy-loaded in `App.tsx` behind `RouteErrorBoundary` (reloads once if a chunk is
-  missing after a redeploy); Three.js (`Scene3D`) loads after the Home hero paints
+  missing after a redeploy)
 - Anything `position: fixed` inside a page (modals) should render through `createPortal`
 
 ## Development Notes
 
-- The site uses a "glassmorphism" design aesthetic (blur, transparency, subtle borders)
-- 3D elements are used sparingly (Hero3D component) for performance
-- ResearchGraph uses D3.js directly (not React-D3) for complex force simulation
+- See "Design system" above; the 2026 redesign removed the 3D hero, D3 maps and glass panels
 - All pages have scroll-to-top behavior on route change
 - Mobile-first responsive design with Tailwind breakpoints

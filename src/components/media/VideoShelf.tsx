@@ -20,8 +20,8 @@ export default function VideoShelf({ videos, tone = 'light', className }: VideoS
                     <LiteYouTube videoId={v.videoId!} title={v.title} poster={posterSrc(v.videoId!, false)} duration={v.duration} />
                     <figcaption className={cn('mt-3 text-sm', dark ? 'text-white/70' : 'text-charcoal-600')}>
                         {v.summary}
-                        <span className={cn('block text-xs mt-0.5', dark ? 'text-white/40' : 'text-charcoal-400')}>
-                            {v.publisher} on YouTube · {formatLinkDate(v.date)}
+                        <span className={cn('block text-xs mt-0.5', dark ? 'text-white/55' : 'text-charcoal-500')}>
+                            {v.publisher} on YouTube, {formatLinkDate(v.date)}
                         </span>
                     </figcaption>
                 </figure>

@@ -20,7 +20,7 @@ export const LightboxContext = createContext<LightboxApi>({ open: () => {} });
 export const useLightbox = () => useContext(LightboxContext);
 
 export function creditText(p: Photo) {
-    return `${p.credit.author} · ${p.credit.license}`;
+    return `${p.credit.author}, ${p.credit.license}`;
 }
 
 export function photoToItem(p: Photo): LightboxItem {

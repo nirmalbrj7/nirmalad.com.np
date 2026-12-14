@@ -68,11 +68,11 @@ export function LightboxProvider({ children }: { children: ReactNode }) {
                             transition={{ duration: 0.2 }}
                         >
                             <div className="flex items-center gap-4 px-4 sm:px-6 py-3 border-b border-white/10">
-                                <p className="min-w-0 flex-1 text-xs uppercase tracking-widest text-teal-300 font-semibold truncate">
+                                <p className="min-w-0 flex-1 text-sm text-white/80 font-semibold truncate">
                                     {current.eyebrow}
                                 </p>
                                 {items.length > 1 && (
-                                    <span className="text-xs text-white/50 font-mono">{index + 1} / {items.length}</span>
+                                    <span className="text-xs text-white/60 tabular-nums">{index + 1} / {items.length}</span>
                                 )}
                                 <button
                                     onClick={() => setZoomed((z) => !z)}
@@ -124,7 +124,7 @@ export function LightboxProvider({ children }: { children: ReactNode }) {
                             <div className="px-4 sm:px-6 py-3 border-t border-white/10 space-y-2">
                                 {current.caption && <p className="text-sm text-white/85 max-w-3xl">{current.caption}</p>}
                                 {current.credit && (
-                                    <p className="text-[11px] text-white/45">
+                                    <p className="text-xs text-white/60">
                                         Photo:{' '}
                                         {current.credit.href ? (
                                             <a href={current.credit.href} target="_blank" rel="noopener noreferrer" className="underline decoration-white/30 hover:text-white">{current.credit.text}</a>
@@ -137,7 +137,7 @@ export function LightboxProvider({ children }: { children: ReactNode }) {
                                             <button
                                                 key={item.src}
                                                 onClick={() => { setIndex(i); setZoomed(false); }}
-                                                className={cn('shrink-0 w-20 h-14 rounded-md overflow-hidden border-2 transition-all', i === index ? 'border-teal-400' : 'border-transparent opacity-50 hover:opacity-90')}
+                                                className={cn('shrink-0 w-20 h-14 rounded-sm overflow-hidden border-2 transition-all', i === index ? 'border-white' : 'border-transparent opacity-50 hover:opacity-90')}
                                                 aria-label={`Show image ${i + 1}`}
                                             >
                                                 <img src={item.thumb ?? item.src} alt="" className="w-full h-full object-cover bg-white" loading="lazy" />

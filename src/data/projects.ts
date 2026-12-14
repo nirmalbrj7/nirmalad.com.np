@@ -62,8 +62,8 @@ export interface ProjectCategory {
 export const projectCategories: ProjectCategory[] = [
     {
         id: 'platforms',
-        name: 'Global Digital Platforms',
-        description: 'Large-scale systems for resilient housing and recovery.',
+        name: 'Digital platforms',
+        description: 'Systems that housing recovery programmes run on.',
         tone: 'teal',
         projects: [
             {
@@ -167,13 +167,13 @@ export const projectCategories: ProjectCategory[] = [
     },
     {
         id: 'ai',
-        name: 'AI & Quality Assurance',
-        description: 'Machine learning for safety and inspection.',
+        name: 'AI and quality checks',
+        description: 'Machine learning for checking construction and damage.',
         tone: 'indigo',
         projects: [
             {
                 id: 'pd3r',
-                title: 'PD3R — Post-Disaster Rapid Response Retrofit',
+                title: 'PD3R: Post-Disaster Rapid Response Retrofit',
                 role: 'Project Manager · Lead author',
                 period: '2018',
                 location: 'Kathmandu, Nepal & Colombia',
@@ -221,8 +221,8 @@ export const projectCategories: ProjectCategory[] = [
     },
     {
         id: 'field',
-        name: 'Field Systems, Monitoring & Training',
-        description: 'Mobile tools for on-site operations and skills.',
+        name: 'Field tools and training',
+        description: 'Mobile tools for building sites, monitoring and training.',
         tone: 'emerald',
         projects: [
             {
@@ -304,8 +304,8 @@ export const projectCategories: ProjectCategory[] = [
     },
     {
         id: 'mobile',
-        name: 'Mobile, Awareness & Immersive',
-        description: 'Engaging communities through apps and VR experiences.',
+        name: 'Apps and VR',
+        description: 'Apps and a VR tour made for the communities themselves.',
         tone: 'rose',
         projects: [
             {
@@ -367,8 +367,8 @@ export const projectCategories: ProjectCategory[] = [
     },
     {
         id: 'policy',
-        name: 'Policy, Finance & Technical Guidance',
-        description: 'Strategic resources for financial and organisational growth.',
+        name: 'Finance and guidance',
+        description: 'Guidance for lenders, and work on Build Change\'s own website.',
         tone: 'amber',
         projects: [
             {
