@@ -1,0 +1,404 @@
+{
+  "quiktoolbox": {
+    "name": "QuikToolbox",
+    "kind": "Web utility suite",
+    "summary": "A browser-based toolkit for routine document, image, text, developer and date tasks.",
+    "useCases": [
+      "Edit a PDF or convert an image without installing a desktop app.",
+      "Validate JSON before pasting it into a config file.",
+      "Calculate working days with custom weekends and holidays."
+    ],
+    "stack": [
+      "Next.js",
+      "TypeScript",
+      "Browser APIs"
+    ],
+    "start": "Start with a task on the homepage or open the full catalog and search by name.",
+    "notes": "Many tools process inputs in your browser. Network lookups, site analytics and ads use external services.",
+    "links": [
+      [
+        "Open QuikToolbox",
+        "https://quiktoolbox.com"
+      ],
+      [
+        "JSON Formatter",
+        "https://quiktoolbox.com/json-formatter"
+      ],
+      [
+        "Business Days Calculator",
+        "https://quiktoolbox.com/business-days-calculator"
+      ]
+    ],
+    "media": [
+      {
+        "src": "/images/product-quiktoolbox.webp",
+        "alt": "QuikToolbox website and utility catalog"
+      }
+    ]
+  },
+  "spatialos": {
+    "name": "Spatial OS",
+    "kind": "Open spatial computing platform",
+    "summary": "Infrastructure for building shared AR and mixed-reality experiences with persistent spatial content.",
+    "useCases": [
+      "Place content at spatial anchors and resolve it in later sessions.",
+      "Synchronize presence in a space across participants.",
+      "Integrate AR Foundation in Unity or explore the other client SDKs."
+    ],
+    "stack": [
+      "AR Foundation",
+      "Unity",
+      "C#",
+      "Spatial OS APIs"
+    ],
+    "start": "Read the documentation first, then open the example and setup instructions in the SDK for your platform.",
+    "links": [
+      [
+        "Documentation",
+        "https://docs.spatial-os.org/"
+      ],
+      [
+        "GitHub organization",
+        "https://github.com/SpatialOS-Platform"
+      ],
+      [
+        "Unity SDK",
+        "https://github.com/SpatialOS-Platform/spatial-os-unity"
+      ]
+    ],
+    "media": [
+      {
+        "src": "/images/product-spatialos.webp",
+        "alt": "Spatial OS project interface"
+      }
+    ]
+  },
+  "nepali-date": {
+    "name": "Nepali Date Engine",
+    "kind": "TypeScript library and calendar API",
+    "summary": "Convert between Gregorian and Bikram Sambat dates and retrieve Nepali calendar details in JavaScript or over HTTP.",
+    "useCases": [
+      "Convert supported dates between Gregorian and Bikram Sambat calendars.",
+      "Retrieve Panchang details, including Tithi, Nakshatra, Yoga and Karana.",
+      "Use Nepali digits and names in an application’s calendar UI."
+    ],
+    "stack": [
+      "TypeScript",
+      "npm",
+      "Cloudflare Workers"
+    ],
+    "start": "Install the library for in-process conversion, or try the public API with a date-only query.",
+    "example": "npm install nepali-date-engine\n\ncurl 'https://nepalidate.quiktoolbox.com/date?date=2024-01-01'",
+    "notes": "The source tables cover BS 1970–2090. See the repository for precise limits, date syntax and Kathmandu civil-date handling. Source, npm and hosted API releases can differ.",
+    "links": [
+      [
+        "npm package",
+        "https://www.npmjs.com/package/nepali-date-engine"
+      ],
+      [
+        "GitHub",
+        "https://github.com/nirmalbrj7/nepali-date-engine"
+      ],
+      [
+        "Open API example",
+        "https://nepalidate.quiktoolbox.com/date?date=2024-01-01"
+      ]
+    ]
+  },
+  "blanktab": {
+    "name": "BlankTab",
+    "kind": "Chrome and Edge extension",
+    "summary": "Replace each browser new tab with a dashboard for the things you check every day.",
+    "useCases": [
+      "Arrange and resize widgets, and choose a theme or follow your system appearance.",
+      "Keep a task list, jot down notes, compare time zones or count down to a deadline.",
+      "Check the Nepali calendar or local weather, and open inboxes without giving BlankTab mailbox access."
+    ],
+    "stack": [
+      "Manifest V3",
+      "JavaScript",
+      "Browser extension storage"
+    ],
+    "start": "Install from your browser’s store, open a new tab, then add or rearrange widgets.",
+    "notes": "Features here describe source version 1.1.0. Check the store listing for the version available to install.",
+    "privacyUrl": "/projects/blanktab/privacy/",
+    "links": [
+      [
+        "Chrome Web Store",
+        "https://chromewebstore.google.com/detail/blanktab/ckipjiilanlihnifdiffadaclhiblkog"
+      ],
+      [
+        "Microsoft Edge Add-ons",
+        "https://microsoftedge.microsoft.com/addons/detail/blanktab/lfjaoeebkgmdhjpijbnikccjimmmagmd"
+      ],
+      [
+        "GitHub",
+        "https://github.com/nirmalbrj7/BlankTab"
+      ]
+    ],
+    "media": [
+      {
+        "src": "/images/product-blanktab.webp",
+        "alt": "BlankTab new-tab dashboard with configurable widgets"
+      }
+    ]
+  },
+  "cleantabs": {
+    "name": "CleanTabs",
+    "kind": "Browser tab manager",
+    "summary": "Organize a crowded browser workspace without closing tabs you still need.",
+    "useCases": [
+      "Find duplicate URLs, including matching URLs after tracking parameters are ignored.",
+      "Group tabs by domain or custom rules and discard inactive tabs without closing them.",
+      "Save and restore a workspace session from the dashboard."
+    ],
+    "stack": [
+      "Browser extension",
+      "Tab groups",
+      "Session management"
+    ],
+    "start": "Open the extension dashboard to review tabs and sessions. Try duplicate detection before running a full cleanup.",
+    "links": [
+      [
+        "Chrome Web Store",
+        "https://chromewebstore.google.com/detail/cleantabs/cebidodphgbaklhiiggjkbjnadnffcfg"
+      ],
+      [
+        "Source and installation",
+        "https://github.com/nirmalbrj7/cleantabs"
+      ]
+    ],
+    "media": [
+      {
+        "src": "/images/product-cleantabs.webp",
+        "alt": "CleanTabs browser tab management dashboard"
+      }
+    ]
+  },
+  "easyapply": {
+    "name": "EasyApplyFill",
+    "kind": "Browser extension in development",
+    "summary": "An in-development browser extension designed to reduce repeated entry on job applications.",
+    "useCases": [
+      "Planned: keep commonly reused professional profile fields together.",
+      "Planned: fill supported fields from that profile.",
+      "Review filled information before submitting it to each employer."
+    ],
+    "stack": [
+      "Browser extension",
+      "Form autofill"
+    ],
+    "start": "This is a project overview, not an install page.",
+    "notes": "A public release, supported sites and the final privacy policy have not been verified. Do not enter sensitive application data into an unofficial copy.",
+    "links": []
+  },
+  "pd3r": {
+    "name": "PD3R",
+    "kind": "Humanitarian open-source contribution",
+    "summary": "A post-disaster housing assessment project exploring whether computer vision can help screen buildings for retrofit eligibility.",
+    "useCases": [
+      "Generate synthetic building images from BIM models when labeled field photos are scarce.",
+      "Compare simulated building views with field photographs.",
+      "Explore image classification as decision support, not a substitute for professional structural assessment."
+    ],
+    "stack": [
+      "Computer vision",
+      "BIM",
+      "Synthetic data"
+    ],
+    "start": "Open the case study for the methodology and the original repository for project materials.",
+    "links": [
+      [
+        "Portfolio case study",
+        "/research/pd3r"
+      ],
+      [
+        "Source",
+        "https://github.com/Call-for-Code/PD3R"
+      ],
+      [
+        "Project video",
+        "https://www.youtube.com/watch?v=mVkjJx_Ko3k"
+      ]
+    ],
+    "media": [
+      {
+        "src": "/images/pd3r-render-1.webp",
+        "alt": "Synthetic house facade render from the PD3R training data",
+        "credit": "PD3R authors, Apache-2.0"
+      },
+      {
+        "src": "/images/pd3r-field-house-front.webp",
+        "alt": "Field photograph of a stone masonry house used by PD3R",
+        "credit": "PD3R authors, Apache-2.0"
+      }
+    ]
+  },
+  "isac-simo": {
+    "name": "ISAC-SIMO",
+    "kind": "Humanitarian open-source contribution",
+    "summary": "Construction quality-assurance research combining phone photos, a web dashboard, and ML-assisted checks.",
+    "useCases": [
+      "Capture construction photos for review from a mobile workflow.",
+      "Review visual checks for items such as rebar and masonry patterns.",
+      "Compare the system’s support with inspection evidence rather than treating predictions as certification."
+    ],
+    "stack": [
+      "Django",
+      "React Native",
+      "Image processing"
+    ],
+    "start": "Read the case study for Nirmal’s work on the core, Django backend and React Native app; then explore the upstream project.",
+    "links": [
+      [
+        "Portfolio case study",
+        "/research/isac-simo"
+      ],
+      [
+        "Source",
+        "https://github.com/ISAC-SIMO/ISAC-SIMO"
+      ],
+      [
+        "Project website",
+        "https://isac-simo.net/"
+      ],
+      [
+        "App walkthrough",
+        "https://www.youtube.com/watch?v=145ytpzG3I8"
+      ]
+    ],
+    "media": [
+      {
+        "src": "/images/isac-overview.webp",
+        "alt": "Diagram of the ISAC-SIMO mobile app, dashboard and ML pipeline",
+        "credit": "ISAC-SIMO project / Build Change, Apache-2.0"
+      },
+      {
+        "src": "/images/isac-bond-pattern-check-gonogo.webp",
+        "alt": "Side-by-side examples of masonry bond-pattern checks",
+        "credit": "ISAC-SIMO project / Build Change, Apache-2.0"
+      }
+    ]
+  },
+  "hololens2-handinteraction": {
+    "name": "Hololens2-HandInteraction",
+    "kind": "Mixed-reality lab prototype",
+    "summary": "A small HoloLens 2 project for exploring hand-tracked interaction in Unity.",
+    "useCases": [
+      "Inspect how a Unity mixed-reality scene is configured for hand input.",
+      "Use the prototype as a starting point for comparing interaction behaviors on a headset."
+    ],
+    "stack": [
+      "Unity",
+      "C#",
+      "MRTK",
+      "HoloLens 2"
+    ],
+    "start": "Start from the source repository and check its Unity and MRTK versions before opening the project.",
+    "links": [
+      [
+        "Source",
+        "https://github.com/nirmalbrj7/Hololens2-HandInteraction"
+      ]
+    ]
+  },
+  "hololens-pullpush": {
+    "name": "hololens-PullPush",
+    "kind": "Unity work in progress",
+    "summary": "A HoloLens 2 experiment on manipulating virtual objects with push and pull hand movements.",
+    "useCases": [
+      "Explore moving an object closer or farther away using hand input.",
+      "Use it as a prototype for studying depth manipulation rather than as a production dependency."
+    ],
+    "stack": [
+      "Unity",
+      "HoloLens 2",
+      "Hand tracking"
+    ],
+    "start": "Open the source repository for the prototype and its setup requirements.",
+    "links": [
+      [
+        "Source",
+        "https://github.com/nirmalbrj7/hololens-PullPush"
+      ]
+    ]
+  },
+  "hololens-qr-read": {
+    "name": "Hololens-QR-Read",
+    "kind": "Mixed-reality lab prototype",
+    "summary": "A QR detection example for HoloLens using Unity and MRTK.",
+    "useCases": [
+      "Investigate QR recognition as an input for a mixed-reality scene.",
+      "Use the sample as a starting point for marker-driven setup in a headset workflow."
+    ],
+    "stack": [
+      "Unity 2019.4 LTS",
+      "MRTK 2.5.1",
+      "UWP"
+    ],
+    "start": "Check the repository’s Unity and MRTK requirements before importing the project or building to the headset.",
+    "links": [
+      [
+        "Source",
+        "https://github.com/nirmalbrj7/Hololens-QR-Read"
+      ]
+    ]
+  },
+  "easysharedspace": {
+    "name": "EasySharedSpace",
+    "kind": "Multiplayer Unity prototype",
+    "summary": "A small Unity prototype for experimenting with multiple participants in a shared spatial scene.",
+    "useCases": [
+      "Share player poses and spawn objects in a common coordinate space.",
+      "Explore persistent anchors with the Unity prototype.",
+      "Try the documented LAN setup or see how Unity Relay can be added."
+    ],
+    "stack": [
+      "Unity",
+      "C#",
+      "Multiplayer"
+    ],
+    "start": "Follow the repository’s Unity setup and choose LAN or optional Unity Relay.",
+    "links": [
+      [
+        "Source",
+        "https://github.com/nirmalbrj7/EasySharedSpace"
+      ]
+    ]
+  },
+  "clipboard-intelligence": {
+    "name": "clipboard-intelligence",
+    "kind": "Planned browser extension",
+    "summary": "A placeholder for a clipboard organization extension for Chrome and Edge.",
+    "useCases": [],
+    "stack": [
+      "JavaScript",
+      "Browser extension"
+    ],
+    "start": "The repository is currently empty. There’s no public build or installation guide to try yet.",
+    "links": [
+      [
+        "Source",
+        "https://github.com/nirmalbrj7/clipboard-intelligence"
+      ]
+    ]
+  },
+  "daily-quotes": {
+    "name": "daily-quotes",
+    "kind": "Planned JavaScript and TypeScript library",
+    "summary": "A planned static daily-quote library intended to work without runtime dependencies.",
+    "useCases": [],
+    "stack": [
+      "TypeScript",
+      "JavaScript",
+      "Static data"
+    ],
+    "start": "The repository is currently empty. There’s no released package or exported API to try yet.",
+    "links": [
+      [
+        "Source",
+        "https://github.com/nirmalbrj7/daily-quotes"
+      ]
+    ]
+  }
+}

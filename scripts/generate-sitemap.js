@@ -1,10 +1,11 @@
 
-import { writeFileSync } from 'fs';
+import { readFileSync, writeFileSync } from 'fs';
 import { resolve } from 'path';
 
 const BASE_URL = 'https://nirmalad.com.np';
 const OUTPUT_FILE = resolve('public', 'sitemap.xml');
 
+const projects = JSON.parse(readFileSync(new URL('../src/data/openSourceProjects.json', import.meta.url), 'utf8'));
 const routes = [
     '/',
     '/research',
@@ -15,8 +16,7 @@ const routes = [
     '/academic',
     '/publications',
     '/projects',
-    '/projects/blanktab',
-    '/projects/blanktab/privacy/',
+    ...Object.entries(projects).flatMap(([slug, project]) => [`/projects/${slug}`, ...(project.privacyUrl ? [project.privacyUrl] : [])]),
     '/open-source',
     '/blog',
     '/recognition',
