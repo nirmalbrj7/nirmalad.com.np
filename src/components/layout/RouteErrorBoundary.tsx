@@ -1,5 +1,5 @@
 import { Component, type ErrorInfo, type ReactNode } from 'react';
-import { RefreshCw } from 'lucide-react';
+import { Button, EmptyState } from '@nirmal/design-system-react';
 
 interface Props {
     children: ReactNode;
@@ -47,20 +47,25 @@ export default class RouteErrorBoundary extends Component<Props, State> {
     render() {
         if (!this.state.error) return this.props.children;
         return (
-            <div className="max-w-6xl mx-auto px-5 sm:px-8 py-24">
-                <div className="max-w-md">
-                    <h1 className="font-display font-semibold text-2xl mb-2">This page didn't load</h1>
-                    <p className="text-charcoal-600 mb-6">The site may have just been updated. Reload the page to try again.</p>
-                    <button
-                        onClick={() => {
-                            try { sessionStorage.removeItem(RELOAD_FLAG); } catch { /* ignore */ }
-                            window.location.reload();
-                        }}
-                        className="btn-solid"
-                    >
-                        <RefreshCw size={16} /> Reload
-                    </button>
-                </div>
+            <div className="site-container py-24">
+                <EmptyState
+                    headingLevel={2}
+                    title="This page didn't load"
+                    actions={
+                        <Button
+                            variant="primary"
+                            iconStart="refresh"
+                            onClick={() => {
+                                try { sessionStorage.removeItem(RELOAD_FLAG); } catch { /* ignore */ }
+                                window.location.reload();
+                            }}
+                        >
+                            Reload
+                        </Button>
+                    }
+                >
+                    The site may have just been updated. Reload the page to try again.
+                </EmptyState>
             </div>
         );
     }

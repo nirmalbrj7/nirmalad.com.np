@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Button, Card, List, ListItem } from '@nirmal/design-system-react';
+import { Anchor, ButtonLink } from '@/components/ds/links';
 import { PageHeader, Section } from '@/components/ui/Page';
 
 const EMAIL = 'contact@nirmalad.com.np';
@@ -37,38 +38,39 @@ export default function Contact() {
             </PageHeader>
 
             <Section title="Email">
-                <p className="text-2xl md:text-3xl font-semibold tracking-tight break-all">
-                    <a href={`mailto:${EMAIL}`} className="link decoration-2">{EMAIL}</a>
+                <p className="nds-h3 break-all">
+                    <Anchor href={`mailto:${EMAIL}`} className="site-title-link">{EMAIL}</Anchor>
                 </p>
-                <div className="mt-5 flex flex-wrap gap-3">
-                    <a href={`mailto:${EMAIL}`} className="btn-solid">Write an email</a>
-                    <button onClick={copyEmail} className="btn-line">{copied ? 'Copied' : 'Copy address'}</button>
-                    <span className="sr-only" aria-live="polite">{copied ? 'Email address copied' : ''}</span>
+                <div className="flex flex-wrap gap-3">
+                    <ButtonLink href={`mailto:${EMAIL}`} variant="primary" iconStart="mail">Write an email</ButtonLink>
+                    <Button variant="secondary" iconStart={copied ? 'check' : 'copy'} onClick={copyEmail}>{copied ? 'Copied' : 'Copy address'}</Button>
+                    <span className="nds-visually-hidden" aria-live="polite">{copied ? 'Email address copied' : ''}</span>
                 </div>
             </Section>
 
             <Section title="What to write about">
-                <ul className="grid gap-x-10 gap-y-6 sm:grid-cols-2">
+                <ul className="grid gap-4 sm:grid-cols-2">
                     {topics.map((t) => (
-                        <li key={t.title}>
-                            <Link to={t.to} className="font-semibold link">{t.title}</Link>
-                            <p className="mt-1 text-charcoal-600">{t.text}</p>
+                        <li key={t.title} className="flex">
+                            <Card className="flex-1 flex flex-col gap-1">
+                                <h3 className="nds-h4"><Anchor href={t.to} className="site-title-link">{t.title}</Anchor></h3>
+                                <p className="nds-text-muted">{t.text}</p>
+                            </Card>
                         </li>
                     ))}
                 </ul>
             </Section>
 
             <Section title="Profiles">
-                <ul className="divide-y divide-rule border-y border-rule">
+                <List>
                     {profiles.map((p) => (
-                        <li key={p.label}>
-                            <a href={p.href} target="_blank" rel="noopener noreferrer" className="flex items-baseline justify-between gap-4 py-3.5 hover:text-teal-700">
-                                <span className="font-semibold">{p.label}</span>
-                                <span className="text-sm text-charcoal-500">{p.detail}</span>
-                            </a>
-                        </li>
+                        <ListItem
+                            key={p.label}
+                            title={<Anchor href={p.href} className="site-title-link">{p.label}</Anchor>}
+                            meta={p.detail}
+                        />
                     ))}
-                </ul>
+                </List>
             </Section>
         </>
     );

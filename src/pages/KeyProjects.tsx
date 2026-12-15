@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
-import { Link } from 'react-router-dom';
-import { cn } from '@/lib/utils';
+import { Button, Card, EmptyState, Figure, Select, Step, StepList, TextField } from '@nirmal/design-system-react';
+import { ButtonLink, Link } from '@/components/ds/links';
 import { projectCategories, allProjects, projectCountries, type Project } from '@/data/projects';
 import { linkById, posterSrc } from '@/data/links';
 import { imageSrc } from '@/data/media';
@@ -10,8 +10,6 @@ import { creditText, photoToItem, useLightbox } from '@/components/media/lightbo
 import { PageHeader, Section, Facts } from '@/components/ui/Page';
 
 type MediaFilter = 'all' | 'video' | 'links';
-
-const fieldClass = 'rounded-md border border-charcoal-300 bg-white px-3 py-2 text-[0.95rem] focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-600/25';
 
 export default function KeyProjects() {
     const [query, setQuery] = useState('');
@@ -44,59 +42,61 @@ export default function KeyProjects() {
                 <p>
                     Software and programmes I worked on at Build Change between 2018 and 2023, grouped by what
                     they were for. Photos, videos and press coverage are included where they exist. My current
-                    research is on the <Link to="/research" className="link">research page</Link>.
+                    research is on the <Link href="/research">research page</Link>.
                 </p>
             </PageHeader>
 
             <Section title="Find a project" note={`${matches.size} of ${allProjects.length} shown`}>
-                <form role="search" onSubmit={(e) => e.preventDefault()} className="flex flex-wrap items-end gap-x-4 gap-y-3">
-                    <label className="flex-1 min-w-[14rem]">
-                        <span className="block text-sm text-charcoal-600 mb-1">Search</span>
-                        <input
-                            type="search"
-                            value={query}
-                            onChange={(e) => setQuery(e.target.value)}
-                            placeholder="Project, role or technology"
-                            className={cn(fieldClass, 'w-full placeholder:text-charcoal-400')}
-                        />
-                    </label>
-                    <label>
-                        <span className="block text-sm text-charcoal-600 mb-1">Area</span>
-                        <select value={category} onChange={(e) => setCategory(e.target.value)} className={fieldClass}>
-                            <option value="">All areas</option>
-                            {projectCategories.map((c) => <option key={c.id} value={c.id}>{c.name} ({c.projects.length})</option>)}
-                        </select>
-                    </label>
-                    <label>
-                        <span className="block text-sm text-charcoal-600 mb-1">Country</span>
-                        <select value={country} onChange={(e) => setCountry(e.target.value)} className={fieldClass}>
-                            <option value="">All countries</option>
-                            {projectCountries.map((c) => <option key={c} value={c}>{c}</option>)}
-                        </select>
-                    </label>
-                    <label>
-                        <span className="block text-sm text-charcoal-600 mb-1">Show</span>
-                        <select value={media} onChange={(e) => setMedia(e.target.value as MediaFilter)} className={fieldClass}>
-                            <option value="all">All projects</option>
-                            <option value="video">Projects with a video</option>
-                            <option value="links">Projects with press or links</option>
-                        </select>
-                    </label>
-                    {hasFilters && <button type="button" onClick={reset} className="py-2 text-sm link">Clear filters</button>}
+                <form role="search" aria-label="Projects" onSubmit={(e) => e.preventDefault()} className="site-filters">
+                    <TextField
+                        className="site-filters__search"
+                        type="search"
+                        icon="search"
+                        label="Search"
+                        value={query}
+                        onChange={(v) => setQuery(v)}
+                        placeholder="Project, role or technology"
+                    />
+                    <Select
+                        label="Area"
+                        value={category}
+                        onChange={(v) => setCategory(v)}
+                        options={[{ value: '', label: 'All areas' }, ...projectCategories.map((c) => ({ value: c.id, label: `${c.name} (${c.projects.length})` }))]}
+                    />
+                    <Select
+                        label="Country"
+                        value={country}
+                        onChange={(v) => setCountry(v)}
+                        options={[{ value: '', label: 'All countries' }, ...projectCountries]}
+                    />
+                    <Select
+                        label="Show"
+                        value={media}
+                        onChange={(v) => setMedia(v as MediaFilter)}
+                        options={[
+                            { value: 'all', label: 'All projects' },
+                            { value: 'video', label: 'Projects with a video' },
+                            { value: 'links', label: 'Projects with press or links' },
+                        ]}
+                    />
+                    {hasFilters && <Button variant="ghost" iconStart="close" onClick={reset}>Clear filters</Button>}
                 </form>
-                <p className="sr-only" aria-live="polite">{matches.size} projects shown</p>
+                <p className="nds-visually-hidden" aria-live="polite">{matches.size} projects shown</p>
             </Section>
 
             {visibleCategories.length === 0 ? (
                 <Section title="No results">
-                    <p className="text-charcoal-600">
-                        No projects match these filters. <button onClick={reset} className="link">Clear the filters</button> to see all {allProjects.length}.
-                    </p>
+                    <EmptyState
+                        title="No projects match these filters"
+                        actions={<Button variant="secondary" onClick={reset}>Clear the filters</Button>}
+                    >
+                        Clear the filters to see all {allProjects.length} projects.
+                    </EmptyState>
                 </Section>
             ) : (
                 visibleCategories.map((cat) => (
                     <Section key={cat.id} id={cat.id} title={cat.name} note={cat.description}>
-                        <div className="space-y-14">
+                        <div className="flex flex-col gap-14">
                             {cat.projects.map((project) => <ProjectEntry key={project.id} project={project} />)}
                         </div>
                     </Section>
@@ -113,29 +113,34 @@ function ProjectMedia({ project }: { project: Project }) {
 
     if (!photo && !videoId) return null;
 
+    const toggle = photo && videoId && (
+        <Button variant="ghost" size="sm" iconStart={showVideo ? 'image' : 'play'} onClick={() => setShowVideo((v) => !v)}>
+            {showVideo ? 'Show the photo instead' : 'Watch the video'}
+        </Button>
+    );
+
+    if (videoId && showVideo) {
+        return (
+            <div className="flex flex-col items-start gap-2">
+                <LiteYouTube className="w-full" videoId={videoId} title={project.title} poster={posterSrc(videoId)} />
+                {toggle}
+            </div>
+        );
+    }
+    if (!photo) return null;
     return (
-        <figure className="mb-5">
-            {videoId && showVideo ? (
-                <LiteYouTube videoId={videoId} title={project.title} poster={posterSrc(videoId)} />
-            ) : photo ? (
-                <button
-                    type="button"
-                    onClick={() => open([photoToItem(photo)])}
-                    className="block w-full aspect-video overflow-hidden rounded-sm bg-sand-100 ring-1 ring-rule cursor-zoom-in"
-                    aria-label={`Enlarge photo: ${photo.alt}`}
-                >
-                    <img src={imageSrc(photo.id, true)} alt={photo.alt} loading="lazy" className="w-full h-full object-cover" />
-                </button>
-            ) : null}
-            <figcaption className="mt-2 flex flex-wrap items-baseline gap-x-4 gap-y-1 text-xs text-charcoal-500">
-                {photo && !showVideo && <span>{photo.caption} Photo: {creditText(photo)}.</span>}
-                {photo && videoId && (
-                    <button onClick={() => setShowVideo((v) => !v)} className="link text-xs">
-                        {showVideo ? 'Show the photo instead' : 'Watch the video'}
-                    </button>
-                )}
-            </figcaption>
-        </figure>
+        <div className="flex flex-col items-start gap-2">
+            <Figure
+                className="w-full"
+                src={imageSrc(photo.id, true)}
+                alt={photo.alt}
+                ratio="16 / 9"
+                onZoom={() => open([photoToItem(photo)])}
+                caption={photo.caption}
+                credit={`Photo: ${creditText(photo)}`}
+            />
+            {toggle}
+        </div>
     );
 }
 
@@ -143,60 +148,56 @@ function ProjectEntry({ project }: { project: Project }) {
     const ev = project.evolution;
 
     return (
-        <article className="max-w-3xl">
+        <article className="max-w-3xl flex flex-col gap-4">
             <ProjectMedia project={project} />
-            <h3 className="text-2xl font-semibold tracking-tight leading-snug">{project.title}</h3>
-            <p className="mt-1 text-sm text-charcoal-600">
-                {project.role}, {project.period}. {project.location}.
-            </p>
+            <div className="flex flex-col gap-1">
+                <h3 className="nds-h3">{project.title}</h3>
+                <p className="nds-body-sm nds-text-muted">
+                    {project.role}, {project.period}. {project.location}.
+                </p>
+            </div>
 
-            <p className="mt-4 prose-body text-base">{project.desc}</p>
-            <p className="mt-3 prose-body text-base">{project.impact}</p>
+            <p className="nds-body">{project.desc}</p>
+            <p className="nds-body">{project.impact}</p>
 
             {project.stages && (
-                <div className="mt-5">
-                    <h4 className="text-sm font-semibold">How a programme runs on it</h4>
-                    <ol className="mt-2 grid gap-x-6 gap-y-2 sm:grid-cols-2 text-sm list-decimal pl-5 marker:text-charcoal-400">
+                <div>
+                    <h4 className="nds-overline nds-text-muted mb-3">How a programme runs on it</h4>
+                    <StepList>
                         {project.stages.map((s) => (
-                            <li key={s.name}><span className="font-semibold">{s.name}:</span> <span className="text-charcoal-700">{s.detail}</span></li>
+                            <Step key={s.name} title={s.name} level={4}><p>{s.detail}</p></Step>
                         ))}
-                    </ol>
+                    </StepList>
                 </div>
             )}
 
             <Facts
-                className="mt-5"
+                grid
                 items={project.stats.map((stat) => {
                     const src = stat.source ? linkById[stat.source] : undefined;
                     return {
                         label: stat.label,
-                        value: src ? (
-                            <a href={src.url} target="_blank" rel="noopener noreferrer" className="link" title={`Source: ${src.publisher}, ${src.title}`}>
-                                {stat.value}
-                            </a>
-                        ) : stat.value,
+                        value: src ? <Link href={src.url} title={`Source: ${src.publisher}, ${src.title}`}>{stat.value}</Link> : stat.value,
                     };
                 })}
             />
 
-            <p className="mt-4 text-sm text-charcoal-500">Built with {project.tags.join(', ')}.</p>
+            <p className="nds-body-sm nds-text-muted">Built with {project.tags.join(', ')}.</p>
 
             {ev && (
-                <div className="mt-5 border-l-2 border-coral-400 pl-4">
-                    <p className="text-sm font-semibold">Later: {ev.from} became {ev.into}{ev.intoNote ? ` (${ev.intoNote})` : ''}</p>
-                    <p className="mt-1 text-sm text-charcoal-700"><span className="font-semibold">{ev.title}.</span> {ev.text}</p>
-                    {ev.to && <Link to={ev.to} className="mt-1 inline-block text-sm link">{ev.toLabel ?? 'Read more'}</Link>}
-                </div>
+                <Card variant="flat" className="site-callout">
+                    <p className="nds-body-sm font-bold">Later: {ev.from} became {ev.into}{ev.intoNote ? ` (${ev.intoNote})` : ''}</p>
+                    <p className="nds-body-sm"><strong>{ev.title}.</strong> {ev.text}</p>
+                    {ev.to && <p><Link href={ev.to} standalone>{ev.toLabel ?? 'Read more'}</Link></p>}
+                </Card>
             )}
 
             {(project.coverage?.length || project.caseStudy || project.website?.length) ? (
-                <div className="mt-5 space-y-3">
+                <div className="flex flex-col gap-3">
                     {project.coverage && <RelatedLinks ids={project.coverage} />}
-                    <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm">
-                        {project.caseStudy && <Link to={`/research/${project.caseStudy}`} className="btn-line py-1.5">Read the case study</Link>}
-                        {project.website?.map((l) => (
-                            <a key={l.url} href={l.url} target="_blank" rel="noopener noreferrer" className="link">{l.label}</a>
-                        ))}
+                    <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+                        {project.caseStudy && <ButtonLink href={`/research/${project.caseStudy}`} variant="secondary" size="sm">Read the case study</ButtonLink>}
+                        {project.website?.map((l) => <Link key={l.url} href={l.url}>{l.label}</Link>)}
                     </div>
                 </div>
             ) : null}

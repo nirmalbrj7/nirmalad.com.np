@@ -1,4 +1,5 @@
-import { PageHeader, Row, Section } from '@/components/ui/Page';
+import { Anchor, Link } from '@/components/ds/links';
+import { PageHeader, Row, Rows, Section } from '@/components/ui/Page';
 
 interface Post {
     title: string;
@@ -52,22 +53,19 @@ export default function Blog() {
             </PageHeader>
 
             <Section title="Articles" note={`${posts.length} posts`}>
-                <ul>
+                <Rows>
                     {posts.map((p) => (
-                        <Row key={p.link} meta={<time dateTime={p.iso}>{p.date}</time>}>
-                            <h3 className="text-lg md:text-xl font-semibold leading-snug">
-                                <a href={p.link} target="_blank" rel="noopener noreferrer" className="hover:text-teal-700">{p.title}</a>
-                            </h3>
-                            <p className="mt-1 text-sm text-charcoal-500">{p.topic}, {p.platform}, {p.readTime}</p>
-                            <p className="mt-2 prose-body max-w-measure">{p.excerpt}</p>
-                            <p className="mt-2">
-                                <a href={p.link} target="_blank" rel="noopener noreferrer" className="link text-sm font-semibold">
-                                    Read on {p.platform}
-                                </a>
-                            </p>
+                        <Row
+                            key={p.link}
+                            meta={<time dateTime={p.iso}>{p.date}</time>}
+                            title={<Anchor href={p.link}>{p.title}</Anchor>}
+                            sub={`${p.topic}, ${p.platform}, ${p.readTime}`}
+                        >
+                            <p className="prose-body max-w-measure">{p.excerpt}</p>
+                            <p><Link href={p.link} standalone>Read on {p.platform}</Link></p>
                         </Row>
                     ))}
-                </ul>
+                </Rows>
             </Section>
         </>
     );

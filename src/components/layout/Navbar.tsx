@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
-import { Link, NavLink, useLocation } from 'react-router-dom';
-import { Menu, X, Search } from 'lucide-react';
-import { cn } from '@/lib/utils';
+import { useLocation, useNavigate } from 'react-router-dom';
+import { IconButton, Kbd, List, ListItem, Logo, NavBar, Sheet } from '@nirmal/design-system-react';
+import { useSpaClick } from '@/components/ds/spa';
 import { OPEN_PALETTE_EVENT } from '../ui/CommandPalette';
 
 const openSearch = () => window.dispatchEvent(new Event(OPEN_PALETTE_EVENT));
@@ -17,85 +17,72 @@ const navItems = [
     { name: 'Contact', path: '/contact' },
 ];
 
+const isCurrent = (pathname: string, path: string) => pathname === path || pathname.startsWith(path + '/');
+
 export default function Navbar() {
-    const [isOpen, setIsOpen] = useState(false);
-    const location = useLocation();
+    const [menuOpen, setMenuOpen] = useState(false);
+    const { pathname } = useLocation();
+    const navigate = useNavigate();
+    const home = useSpaClick('/');
 
-    useEffect(() => {
-        setIsOpen(false);
-    }, [location.pathname]);
+    useEffect(() => setMenuOpen(false), [pathname]);
 
-    const linkClass = ({ isActive }: { isActive: boolean }) => cn(
-        'px-2 py-1.5 text-[0.9rem] whitespace-nowrap transition-colors',
-        isActive
-            ? 'text-ink underline decoration-teal-600 decoration-2 underline-offset-[6px]'
-            : 'text-charcoal-600 hover:text-ink',
-    );
+    const go = (path: string) => (e: React.MouseEvent) => {
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+        e.preventDefault();
+        navigate(path);
+    };
 
     return (
-        <header className="sticky top-0 z-50 bg-paper/95 backdrop-blur-sm border-b border-rule">
-            <nav aria-label="Main" className="max-w-6xl mx-auto px-5 sm:px-8">
-                <div className="flex items-center justify-between h-16">
-                    <Link to="/" className="font-display font-semibold text-[1.05rem] tracking-tight text-ink">
-                        Nirmal Adhikari
-                    </Link>
-
-                    <div className="hidden lg:flex items-center gap-1">
-                        {navItems.map((item) => (
-                            <NavLink key={item.path} to={item.path} className={linkClass}>
-                                {item.name}
-                            </NavLink>
+        <>
+            <NavBar
+                className="site-navbar"
+                navLabel="Main"
+                start={
+                    <a href="/" onClick={home} className="nds-logo site-brand" style={{ ['--nds-logo-size' as string]: '32px' }}>
+                        <Logo size={32} aria-hidden="true" />
+                        <span className="site-brand__name">Nirmal Adhikari</span>
+                    </a>
+                }
+                links={navItems.map((item) => ({
+                    label: item.name,
+                    href: item.path,
+                    current: isCurrent(pathname, item.path),
+                    onClick: go(item.path),
+                }))}
+                actions={
+                    <>
+                        <button type="button" className="nds-btn nds-btn--ghost nds-btn--sm site-search" onClick={openSearch} aria-label="Search the site" aria-keyshortcuts="Control+K Meta+K /">
+                            <span aria-hidden="true" className="site-search__label">Search</span>
+                            <span aria-hidden="true" className="site-search__keys"><Kbd>Ctrl</Kbd> <Kbd>K</Kbd></span>
+                        </button>
+                        <IconButton icon="search" label="Search the site" className="site-search-icon" onClick={openSearch} />
+                        <IconButton
+                            icon="menu"
+                            label="Menu"
+                            className="site-menu-button"
+                            aria-expanded={menuOpen}
+                            aria-haspopup="dialog"
+                            onClick={() => setMenuOpen(true)}
+                        />
+                    </>
+                }
+            />
+            <Sheet open={menuOpen} onClose={() => setMenuOpen(false)} title="Menu" side>
+                <nav aria-label="Menu">
+                    <List>
+                        {[{ name: 'Home', path: '/' }, ...navItems].map((item) => (
+                            <ListItem
+                                key={item.path}
+                                title={item.name}
+                                href={item.path}
+                                current={item.path === '/' ? pathname === '/' : isCurrent(pathname, item.path)}
+                                onClick={go(item.path)}
+                            />
                         ))}
-                        <button
-                            onClick={openSearch}
-                            className="ml-3 inline-flex items-center gap-2 rounded-md border border-rule px-2.5 py-1.5 text-sm text-charcoal-500 hover:border-charcoal-300 hover:text-ink transition-colors"
-                            aria-label="Search the site"
-                        >
-                            <Search size={15} aria-hidden="true" />
-                            <kbd className="font-sans text-xs text-charcoal-400">Ctrl K</kbd>
-                        </button>
-                    </div>
-
-                    <div className="lg:hidden flex items-center gap-1">
-                        <button
-                            onClick={openSearch}
-                            className="p-2.5 rounded-md text-charcoal-700 hover:bg-sand-100"
-                            aria-label="Search the site"
-                        >
-                            <Search size={20} />
-                        </button>
-                        <button
-                            onClick={() => setIsOpen((v) => !v)}
-                            aria-label={isOpen ? 'Close menu' : 'Open menu'}
-                            aria-expanded={isOpen}
-                            aria-controls="mobile-menu"
-                            className="p-2.5 rounded-md text-charcoal-700 hover:bg-sand-100"
-                        >
-                            {isOpen ? <X size={22} /> : <Menu size={22} />}
-                        </button>
-                    </div>
-                </div>
-
-                {isOpen && (
-                    <ul id="mobile-menu" className="lg:hidden border-t border-rule py-2">
-                        <li>
-                            <NavLink to="/" end className={({ isActive }) => cn('block py-3 text-lg', isActive ? 'text-ink font-semibold' : 'text-charcoal-700')}>
-                                Home
-                            </NavLink>
-                        </li>
-                        {navItems.map((item) => (
-                            <li key={item.path}>
-                                <NavLink
-                                    to={item.path}
-                                    className={({ isActive }) => cn('block py-3 text-lg border-t border-rule/70', isActive ? 'text-ink font-semibold' : 'text-charcoal-700')}
-                                >
-                                    {item.name}
-                                </NavLink>
-                            </li>
-                        ))}
-                    </ul>
-                )}
-            </nav>
-        </header>
+                    </List>
+                </nav>
+            </Sheet>
+        </>
     );
 }

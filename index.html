@@ -5,7 +5,9 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <meta name="theme-color" content="#F7F8F6" />
+    <meta name="theme-color" content="#EEF6F0" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#111314" media="(prefers-color-scheme: dark)" />
+    <meta name="color-scheme" content="light dark" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Nirmal Adhikari</title>
     <meta name="description" content="Nirmal Adhikari is a computer science PhD researcher at Dalhousie University studying locative augmented reality narratives. Before that, they built housing-recovery software at Build Change." />
@@ -15,10 +17,23 @@
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://nirmalad.com.np" />
 
+    <!-- Display mode (day, night, evening, bright sun) before first paint, so nothing flashes. -->
+    <script>
+      (function () {
+        var d = document.documentElement, m = null;
+        try { m = localStorage.getItem('nds-mode'); } catch (e) {}
+        var mm = function (q) { return window.matchMedia && window.matchMedia(q).matches; };
+        if (!m || m === 'auto') m = mm('(prefers-contrast: more)') || mm('(forced-colors: active)') ? 'bright' : mm('(prefers-color-scheme: dark)') ? 'night' : 'day';
+        d.setAttribute('data-theme', m);
+      })();
+    </script>
+    <!-- Nirmal Design System, Ichimatsu theme: icons, display modes and haptics. -->
+    <script src="/nds/ichimatsu.js" defer></script>
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <!-- Schibsted Grotesk for headings and interface text, Source Serif 4 for reading text -->
-    <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+    <!-- Ichimatsu type: Bricolage Grotesque for display, Hanken Grotesk for text, Mukta for Nepali, JetBrains Mono for labels -->
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Hanken+Grotesk:ital,wght@0,400..800;1,400..600&family=Mukta:wght@400;600;700&family=JetBrains+Mono:wght@400..700&display=swap" rel="stylesheet">
   </head>
   <body>
     <div id="root"></div>

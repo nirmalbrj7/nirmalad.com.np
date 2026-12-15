@@ -1,4 +1,6 @@
-import { PageHeader, Row, Section } from '@/components/ui/Page';
+import { List, ListItem } from '@nirmal/design-system-react';
+import { ButtonLink, Link } from '@/components/ds/links';
+import { PageHeader, Row, Rows, Section } from '@/components/ui/Page';
 
 interface Entry {
     role: string;
@@ -113,10 +115,10 @@ export default function CV() {
             <PageHeader
                 title="CV"
                 aside={
-                    <div className="text-sm space-y-1.5 lg:text-right">
+                    <div className="flex flex-col gap-2 lg:items-end">
                         <p>Halifax, Nova Scotia</p>
-                        <p><a href="mailto:nirmalbrj7@gmail.com" className="link">nirmalbrj7@gmail.com</a></p>
-                        <p className="pt-3"><a href="/Nirmal_Adhikari_CV.pdf" download className="btn-solid">Download the PDF</a></p>
+                        <p><Link href="mailto:nirmalbrj7@gmail.com">nirmalbrj7@gmail.com</Link></p>
+                        <p className="pt-2"><ButtonLink href="/Nirmal_Adhikari_CV.pdf" download variant="primary" iconStart="download">Download the PDF</ButtonLink></p>
                     </div>
                 }
             >
@@ -131,14 +133,11 @@ export default function CV() {
             </Section>
 
             <Section title="Education">
-                <ul>
+                <Rows>
                     {EDUCATION.map((e) => (
-                        <Row key={e.degree} meta={e.year}>
-                            <p className="font-semibold">{e.degree}</p>
-                            <p className="text-charcoal-600">{e.school}</p>
-                        </Row>
+                        <Row key={e.degree} meta={e.year} title={e.degree} sub={e.school} />
                     ))}
-                </ul>
+                </Rows>
             </Section>
 
             <Section title="Service and volunteering">
@@ -146,14 +145,11 @@ export default function CV() {
             </Section>
 
             <Section title="Certification and awards">
-                <ul className="space-y-3">
+                <List>
                     {CREDENTIALS.map((c) => (
-                        <li key={c.title}>
-                            <span className="font-semibold">{c.title}</span>
-                            {c.detail && <span className="text-charcoal-600">. {c.detail}</span>}
-                        </li>
+                        <ListItem key={c.title} title={c.title} sub={c.detail || undefined} />
                     ))}
-                </ul>
+                </List>
             </Section>
         </>
     );
@@ -161,19 +157,22 @@ export default function CV() {
 
 function EntryList({ entries }: { entries: Entry[] }) {
     return (
-        <ul>
+        <Rows>
             {entries.map((e) => (
-                <Row key={`${e.role}-${e.period}`} meta={<>{e.period}<span className="block">{e.location}</span></>}>
-                    <h3 className="text-lg font-semibold leading-snug">{e.role}</h3>
-                    <p className="text-charcoal-600">{e.org}</p>
-                    <p className="mt-2 prose-body max-w-measure">{e.description}</p>
+                <Row
+                    key={`${e.role}-${e.period}`}
+                    meta={<>{e.period}<span className="block font-normal">{e.location}</span></>}
+                    title={e.role}
+                    sub={e.org}
+                >
+                    <p className="prose-body max-w-measure">{e.description}</p>
                     {e.points.length > 0 && (
-                        <ul className="mt-2 list-disc pl-5 space-y-0.5 text-charcoal-700 marker:text-charcoal-300">
+                        <ul className="site-bullets">
                             {e.points.map((p) => <li key={p}>{p}</li>)}
                         </ul>
                     )}
                 </Row>
             ))}
-        </ul>
+        </Rows>
     );
 }
