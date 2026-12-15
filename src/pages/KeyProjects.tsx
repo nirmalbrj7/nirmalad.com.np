@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { Button, Card, EmptyState, Figure, Select, Step, StepList, TextField } from '@nirmal/design-system-react';
+import { Button, Card, CardBody, EmptyState, Figure, Select, Step, StepList, TextField } from '@nirmal/design-system-react';
 import { ButtonLink, Link } from '@/components/ds/links';
 import { projectCategories, allProjects, projectCountries, type Project } from '@/data/projects';
 import { linkById, posterSrc } from '@/data/links';
@@ -185,11 +185,11 @@ function ProjectEntry({ project }: { project: Project }) {
             <p className="nds-body-sm nds-text-muted">Built with {project.tags.join(', ')}.</p>
 
             {ev && (
-                <Card variant="flat" className="site-callout">
+                <Card variant="flat" className="site-callout"><CardBody>
                     <p className="nds-body-sm font-bold">Later: {ev.from} became {ev.into}{ev.intoNote ? ` (${ev.intoNote})` : ''}</p>
                     <p className="nds-body-sm"><strong>{ev.title}.</strong> {ev.text}</p>
                     {ev.to && <p><Link href={ev.to} standalone>{ev.toLabel ?? 'Read more'}</Link></p>}
-                </Card>
+                </CardBody></Card>
             )}
 
             {(project.coverage?.length || project.caseStudy || project.website?.length) ? (

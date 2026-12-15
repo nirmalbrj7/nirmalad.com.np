@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Button, Card, List, ListItem } from '@nirmal/design-system-react';
+import { Button, Card, CardBody, List, ListItem } from '@nirmal/design-system-react';
 import { Anchor, ButtonLink } from '@/components/ds/links';
 import { PageHeader, Section } from '@/components/ui/Page';
 
@@ -52,10 +52,10 @@ export default function Contact() {
                 <ul className="grid gap-4 sm:grid-cols-2">
                     {topics.map((t) => (
                         <li key={t.title} className="flex">
-                            <Card className="flex-1 flex flex-col gap-1">
+                            <Card className="flex-1"><CardBody className="gap-1">
                                 <h3 className="nds-h4"><Anchor href={t.to} className="site-title-link">{t.title}</Anchor></h3>
                                 <p className="nds-text-muted">{t.text}</p>
-                            </Card>
+                            </CardBody></Card>
                         </li>
                     ))}
                 </ul>

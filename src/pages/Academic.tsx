@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { Accordion, AccordionItem, Badge, Button, Card, EmptyState, Figure, List, ListItem, Select, TextField } from '@nirmal/design-system-react';
+import { Accordion, AccordionItem, Badge, Button, Card, CardBody, EmptyState, Figure, List, ListItem, Select, TextField } from '@nirmal/design-system-react';
 import { Anchor, Link } from '@/components/ds/links';
 import { courses, institutions, institutionById, type Course } from '@/data/teaching';
 import { imageSrc } from '@/data/media';
@@ -69,7 +69,7 @@ export default function Academic() {
 
             <Section title="This term" note={auafNow[0]?.term}>
                 <div className="grid gap-6 lg:grid-cols-2">
-                    <Card className="flex flex-col gap-4">
+                    <Card><CardBody className="gap-4">
                         <div>
                             <h3 className="nds-h4">American University of Afghanistan</h3>
                             <p className="nds-body-sm nds-text-muted">Adjunct lecturer, teaching online from Halifax</p>
@@ -86,8 +86,8 @@ export default function Academic() {
                         <p className="nds-body-sm nds-text-muted">
                             I also taught Fundamentals of Networking and Telecommunications there in Spring 2026.
                         </p>
-                    </Card>
-                    <Card className="flex flex-col gap-4">
+                    </CardBody></Card>
+                    <Card><CardBody className="gap-4">
                         <div>
                             <h3 className="nds-h4">University of the People</h3>
                             <p className="nds-body-sm nds-text-muted">Volunteer instructor at a tuition-free online university</p>
@@ -98,7 +98,7 @@ export default function Academic() {
                             ))}
                         </List>
                         <p className="nds-body-sm nds-text-muted">I also work as a teaching assistant at Dalhousie alongside my PhD research.</p>
-                    </Card>
+                    </CardBody></Card>
                 </div>
             </Section>
 

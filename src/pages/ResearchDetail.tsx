@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { useParams, Navigate } from 'react-router-dom';
-import { Breadcrumbs, Card, List, ListItem, Step, StepList } from '@nirmal/design-system-react';
+import { Breadcrumbs, Card, CardBody, List, ListItem, Step, StepList } from '@nirmal/design-system-react';
 import { Anchor, Link } from '@/components/ds/links';
 import { useSpaCapture } from '@/components/ds/spa';
 import { videosFor, type LinkTopic } from '@/data/links';
@@ -320,10 +320,10 @@ export default function ResearchDetail() {
                 {project.takeaways && (
                     <div className="grid gap-4 sm:grid-cols-2 max-w-4xl">
                         {project.takeaways.map((t) => (
-                            <Card key={t.title} variant="flat" className="flex flex-col gap-1">
+                            <Card key={t.title} variant="flat"><CardBody className="gap-1">
                                 <h3 className="nds-body font-bold">{t.title}</h3>
                                 <p className="nds-text-muted">{t.description}</p>
-                            </Card>
+                            </CardBody></Card>
                         ))}
                     </div>
                 )}

@@ -1,4 +1,4 @@
-import { Card, DescriptionList } from '@nirmal/design-system-react';
+import { Card, CardBody, DescriptionList } from '@nirmal/design-system-react';
 import AnchoredPhoto from '@/components/ui/AnchoredPhoto';
 import PhotoGallery from '@/components/media/PhotoGallery';
 import { Anchor, ButtonLink, Link } from '@/components/ds/links';
@@ -46,11 +46,11 @@ function Now() {
             : []),
     ];
     return (
-        <Card className="site-now">
+        <Card><CardBody className="site-now">
             <h2 className="nds-h4">Now</h2>
             <DescriptionList items={items} />
             <p className="nds-caption nds-text-muted">Updated September 2026</p>
-        </Card>
+        </CardBody></Card>
     );
 }
 
