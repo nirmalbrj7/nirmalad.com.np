@@ -14,9 +14,9 @@ This is a personal portfolio website for Nirmal Adhikari, a researcher, educator
 - **TypeScript 5** - Type-safe JavaScript
 
 ### Styling & UI
-- **Tailwind CSS 3** - Utility-first CSS framework
-- **Framer Motion** - Used only by the photo lightbox
-- **Lucide React** - A few functional icons (menu, close, play)
+- **Nirmal Design System** (Ichimatsu theme) - components, tokens and icons, vendored in `vendor/`
+  and installed as `@nirmal/design-system-react` and `@nirmal/design-system-core`
+- **Tailwind CSS 3** - layout utilities only, through the design system's Ichimatsu preset
 
 ### Routing
 - **React Router DOM v6** - Client-side routing
@@ -38,8 +38,10 @@ This is a personal portfolio website for Nirmal Adhikari, a researcher, educator
 ├── tsconfig.app.json          # TypeScript app configuration
 ├── tsconfig.node.json         # TypeScript node configuration
 ├── wrangler.toml              # Cloudflare Pages deployment config
+├── vendor/                    # Copied from the design system repo by sync-design-system.mjs
 ├── scripts/
-│   └── generate-sitemap.js    # Builds sitemap.xml for SEO
+│   ├── generate-sitemap.js    # Builds sitemap.xml for SEO
+│   └── sync-design-system.mjs # Copies the design system build into vendor/, src/styles, public/nds
 ├── public/
 │   ├── _redirects             # Cloudflare redirects config
 │   ├── robots.txt             # SEO robots file
@@ -48,7 +50,8 @@ This is a personal portfolio website for Nirmal Adhikari, a researcher, educator
 ├── src/
 │   ├── main.tsx               # React application entry
 │   ├── App.tsx                # Root component with routing
-│   ├── index.css              # Global styles & Tailwind directives
+│   ├── index.css              # Site-only layout styles on top of the design system
+│   ├── styles/                # Tailwind base, design system tokens, components and theme CSS
 │   ├── vite-env.d.ts          # Vite type declarations
 │   ├── data/
 │   │   ├── links.ts           # Press, reports, repos and YouTube videos per project topic
@@ -63,15 +66,9 @@ This is a personal portfolio website for Nirmal Adhikari, a researcher, educator
 │   │   │   ├── Layout.tsx     # Page layout wrapper
 │   │   │   ├── Navbar.tsx     # Navigation component
 │   │   │   └── Footer.tsx     # Footer component
-│   │   ├── ui/
-│   │   │   ├── Hero3D.tsx     # 3D animated hero background
-│   │   │   ├── MagicalCard.tsx # Card component with effects
-│   │   │   └── ScrollReveal.tsx # Scroll-triggered animation wrapper
-│   │   ├── media/             # Lightbox, PhotoGallery, VideoShelf, LiteYouTube, RelatedLinks
-│   │   └── viz/
-│   │       ├── ResearchGraph.tsx  # D3.js force-directed graph
-│   │       ├── ResearchNexus.tsx  # Alternative research visualization
-│   │       └── WorldImpactMap.tsx # d3-geo world map (Natural Earth via world-atlas)
+│   │   ├── ds/                # Link, ButtonLink, Anchor: design system links that use the SPA router
+│   │   ├── ui/                # Page.tsx layout wrappers, AnchoredPhoto, CommandPalette
+│   │   └── media/             # Lightbox, PhotoGallery, VideoShelf, LiteYouTube, RelatedLinks
 │   ├── pages/
 │   │   ├── Home.tsx           # Landing page
 │   │   ├── Academic.tsx       # Academic background page
@@ -83,8 +80,7 @@ This is a personal portfolio website for Nirmal Adhikari, a researcher, educator
 │   │   ├── Blog.tsx           # Articles on LinkedIn/Medium
 │   │   ├── Recognition.tsx    # Awards and recognition
 │   │   ├── Contact.tsx        # Contact page
-│   │   ├── CV.tsx             # CV/Resume page
-│   │   └── Placeholder.tsx    # Generic placeholder page
+│   │   └── CV.tsx             # CV/Resume page
 │   └── assets/                # Static assets (SVG illustrations)
 └── docs/
     └── PLAN.md                # Development planning documents
@@ -126,23 +122,27 @@ npm run deploy
 - Use `React.FC` pattern implicitly (no explicit typing needed)
 
 ### Design system
-The look is a cool "field notebook": paper-coloured background, ink text, hairline rules,
-and one survey-blue accent. Keep it quiet so the work and the photos carry the page.
+The site is built on the Nirmal Design System with the Ichimatsu theme (`data-theme="ichimatsu"`,
+light and dark). Use its components and tokens; don't add colours, fonts or one-off widgets here.
 
-- Colours (`tailwind.config.js`): `paper` #F7F8F6 background, `ink` #1B2430 text, `rule` #D9DEDD
-  lines. The old scale names are remapped: `teal-*` is the survey blue accent (links, focus),
-  `coral-*` is moss green (awards, small highlights), `sand-*` cool greys, `charcoal-*` the ink scale.
-- Type: Schibsted Grotesk for headings and interface, Source Serif 4 for reading text
-  (`.prose-body`). Sentence case everywhere; no all-caps labels.
-- Layout primitives in `src/components/ui/Page.tsx`: `PageHeader`, `Section` (heading in a left
-  column, content on the right, hairline above), `Row` (dates in a narrow meta column), `Facts`.
-  Build new pages from these instead of cards.
-- Components in `src/index.css`: `.link`, `.prose-body`, `.btn-solid`, `.btn-line`, `.panel`.
+- Components come from `@nirmal/design-system-react`: NavBar, Sheet, SkipLink, SiteFooter, PageHeader,
+  PageSection, EntryList/Entry, DescriptionList, StepList/Step, Figure, Gallery, VideoEmbed, Lightbox,
+  CommandPalette, CodeBlock, Kbd, Card, List/ListItem, Accordion, Breadcrumbs, Badge, Button, Link,
+  TextField, Select, Checkbox, SegmentedControl, EmptyState, Skeleton, Icon, AnchorLabel.
+- Thin wrappers in `src/components/ui/Page.tsx` (`PageHeader`, `Section`, `Rows`, `Row`, `Facts`,
+  `Award`) and `src/components/ds/links.tsx` (`Link`, `ButtonLink`, `Anchor`) add router navigation
+  and the opens-in-a-new-tab note for external links. Build new pages from these.
+- Colours, type and spacing are the design system's `--nds-*` tokens and `.nds-*` type classes
+  (`nds-h3`, `nds-body`, `nds-caption`...). Tailwind is for layout (grid, flex, gap, margins).
+- A page element the design system lacks gets added to the design system first (all four themes,
+  React, Vue and Angular, docs, contrast checks), then synced with
+  `node scripts/sync-design-system.mjs <path-to-NirmalDesignSystem>`.
+- Site-only CSS in `src/index.css` is layout glue (`site-*` classes) that uses tokens only.
 - Motion: one moment only, the anchored label drawn on the home photo (`AnchoredPhoto`).
   `prefers-reduced-motion` turns it off. Don't add entrance animations, count-ups, parallax,
   tilt, marquees or blobs.
-- Avoid: gradients, glass/blur panels, identical rounded cards, middot-joined meta strings,
-  arrows appended to link text, self-rated skill bars, slogans.
+- Sentence case everywhere. Avoid middot-joined meta strings, arrows appended to link text,
+  self-rated skill bars and slogans.
 
 ### Writing on the site
 - Plain first person, short sentences, the specific fact over the impressive word.
@@ -194,7 +194,8 @@ This runs `npm run build` then uses Wrangler CLI to deploy the `dist` folder.
 
 ## Key Dependencies Notes
 
-- **Framer Motion** - Only the lightbox uses it; don't reach for it for page decoration
+- The design system packages are `file:` dependencies on `vendor/`; run the sync script and
+  `npm install` after updating the design system
 
 ## Security Considerations
 
@@ -215,12 +216,12 @@ This runs `npm run build` then uses Wrangler CLI to deploy the `dist` folder.
 ### Adding a New Component
 1. Create in appropriate `src/components/` subdirectory
 2. Use `cn()` utility from `@/lib/utils` for conditional class merging
-3. Use the layout primitives in `components/ui/Page.tsx`
+3. Use design system components and the wrappers in `components/ui/Page.tsx`
 
 ### Modifying Styles
 1. Global styles go in `src/index.css`
-2. Theme extensions go in `tailwind.config.js`
-3. Prefer Tailwind utilities over custom CSS
+2. Colours and type come from design system tokens, not `tailwind.config.js`
+3. Prefer design system components, then Tailwind layout utilities, then a `site-*` class
 
 ### Adding Press Links, Videos and Photos
 There is no separate press page: links live next to the project they describe.
@@ -235,15 +236,15 @@ There is no separate press page: links live next to the project they describe.
 5. Don't cite a figure the source doesn't state; leave the stat without a source instead
 
 ### Interactive Building Blocks
-- `LightboxProvider` / `useLightbox()` + `photoToItem()`: full-screen photo viewer with credits
+- `LightboxProvider` / `useLightbox()` + `photoToItem()`: the design system Lightbox with credits
 - `PhotoGallery`, `VideoShelf`, `RelatedLinks` (pills or list): media UI in `components/media`
-- `CommandPalette`: site search on Ctrl/Cmd+K or `/`; indexes pages, projects, courses, papers, links
+- `CommandPalette`: the design system CommandPalette on Ctrl/Cmd+K or `/`; indexes pages, projects, courses, papers, links
 - Pages are lazy-loaded in `App.tsx` behind `RouteErrorBoundary` (reloads once if a chunk is
   missing after a redeploy)
 - Anything `position: fixed` inside a page (modals) should render through `createPortal`
 
 ## Development Notes
 
-- See "Design system" above; the 2026 redesign removed the 3D hero, D3 maps and glass panels
+- See "Design system" above; the site moved to the Ichimatsu design system in December 2026
 - All pages have scroll-to-top behavior on route change
 - Mobile-first responsive design with Tailwind breakpoints

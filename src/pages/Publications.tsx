@@ -1,8 +1,9 @@
 import { useMemo, useState } from 'react';
-import { cn } from '@/lib/utils';
+import { Button, Checkbox, CodeBlock, EmptyState, SegmentedControl, Select, Step, StepList, TextField } from '@nirmal/design-system-react';
+import { Anchor, ButtonLink, Link } from '@/components/ds/links';
 import { publications, typeLabels, toApa, toBibtex, ME, type Publication, type PublicationType } from '@/data/publications';
 import { useCrossrefCitations, hIndex } from '@/lib/useCrossrefCitations';
-import { PageHeader, Row, Section } from '@/components/ui/Page';
+import { Award, PageHeader, Row, Rows, Section } from '@/components/ui/Page';
 
 type Sort = 'newest' | 'cited';
 
@@ -48,102 +49,89 @@ export default function Publications() {
                     {publications.length} papers on augmented and virtual reality, spatial analysis and applied
                     machine learning. Each entry links to its DOI where it has one and can be copied as APA or BibTeX.
                 </p>
-                <p className="font-sans text-base text-charcoal-600">
+                <p className="nds-body">
                     {totalCitations} citations and an h-index of {h},{' '}
                     {live ? 'counted live from Crossref' : 'from Crossref, September 2026'}.{' '}
                     Also on{' '}
-                    <a href="https://scholar.google.com/citations?user=3HxpopEAAAAJ&hl=en" target="_blank" rel="noopener noreferrer" className="link">Google Scholar</a>
+                    <Link href="https://scholar.google.com/citations?user=3HxpopEAAAAJ&hl=en">Google Scholar</Link>
                     {' '}and{' '}
-                    <a href="https://orcid.org/0000-0003-1555-7867" target="_blank" rel="noopener noreferrer" className="link">ORCID</a>.
+                    <Link href="https://orcid.org/0000-0003-1555-7867">ORCID</Link>.
                 </p>
             </PageHeader>
 
             {featured && (
                 <Section title="Latest paper">
-                    <h3 className="text-2xl font-semibold leading-snug tracking-tight max-w-3xl">
-                        <a href={`https://doi.org/${featured.doi}`} target="_blank" rel="noopener noreferrer" className="hover:text-teal-700">{featured.title}</a>
-                    </h3>
-                    <p className="mt-2 text-sm text-charcoal-600"><Authors authors={featured.authors} /></p>
-                    <p className="mt-1 text-sm font-serif italic text-charcoal-700">{featured.venue}. {featured.details}</p>
-                    <p className="mt-4 prose-body max-w-measure">
+                    <div className="flex flex-col gap-2 max-w-3xl">
+                        <h3 className="nds-h3">
+                            <Anchor href={`https://doi.org/${featured.doi}`} className="site-title-link">{featured.title}</Anchor>
+                        </h3>
+                        <p className="nds-body-sm nds-text-muted"><Authors authors={featured.authors} /></p>
+                        <p className="nds-body-sm italic">{featured.venue}. {featured.details}</p>
+                    </div>
+                    <p className="prose-body max-w-measure">
                         The paper describes a method for making locative AR stories in three phases:
                     </p>
-                    <ol className="mt-4 grid gap-6 sm:grid-cols-3 max-w-4xl">
-                        {phases.map((p, i) => (
-                            <li key={p.title} className="border-t-2 border-ink pt-3">
-                                <p className="font-semibold"><span className="tabular-nums text-charcoal-500 mr-2">{i + 1}</span>{p.title}</p>
-                                <p className="mt-1 text-charcoal-700">{p.text}</p>
-                            </li>
+                    <StepList className="max-w-measure">
+                        {phases.map((p) => (
+                            <Step key={p.title} title={p.title} level={4}><p className="nds-text-muted">{p.text}</p></Step>
                         ))}
-                    </ol>
-                    <div className="mt-6 flex flex-wrap gap-3">
-                        <a href={`https://doi.org/${featured.doi}`} target="_blank" rel="noopener noreferrer" className="btn-solid">Read it on Springer</a>
+                    </StepList>
+                    <div className="flex flex-wrap gap-3">
+                        <ButtonLink href={`https://doi.org/${featured.doi}`} variant="primary" iconEnd="external">Read it on Springer</ButtonLink>
                         <CopyButton text={toBibtex(featured)} label="Copy BibTeX" />
                     </div>
                 </Section>
             )}
 
             <Section title="All papers" note={`${list.length} of ${publications.length} shown`}>
-                <form role="search" onSubmit={(e) => e.preventDefault()} className="flex flex-wrap items-end gap-x-4 gap-y-3 pb-6 border-b border-rule">
-                    <label className="flex-1 min-w-[14rem]">
-                        <span className="block text-sm text-charcoal-600 mb-1">Search</span>
-                        <input
-                            type="search"
-                            value={query}
-                            onChange={(e) => setQuery(e.target.value)}
-                            placeholder="Title, venue or co-author"
-                            className="w-full rounded-md border border-charcoal-300 bg-white px-3 py-2 text-[0.95rem] placeholder:text-charcoal-400 focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-600/25"
-                        />
-                    </label>
-                    <Select label="Type" value={type} onChange={(v) => setType(v as PublicationType | '')}>
-                        <option value="">All types</option>
-                        {types.map((t) => <option key={t} value={t}>{typeLabels[t]}</option>)}
-                    </Select>
-                    <Select label="Year" value={year === '' ? '' : String(year)} onChange={(v) => setYear(v ? Number(v) : '')}>
-                        <option value="">All years</option>
-                        {years.map((y) => <option key={y} value={y}>{y}</option>)}
-                    </Select>
-                    <Select label="Sort" value={sort} onChange={(v) => setSort(v as Sort)}>
-                        <option value="newest">Newest first</option>
-                        <option value="cited">Most cited</option>
-                    </Select>
-                    <label className="inline-flex items-center gap-2 py-2 text-sm">
-                        <input type="checkbox" checked={firstAuthorOnly} onChange={(e) => setFirstAuthorOnly(e.target.checked)} className="w-4 h-4 accent-teal-600" />
-                        First author only
-                    </label>
-                    {hasFilters && (
-                        <button type="button" onClick={reset} className="py-2 text-sm link">Clear filters</button>
-                    )}
+                <form role="search" aria-label="Publications" onSubmit={(e) => e.preventDefault()} className="site-filters">
+                    <TextField
+                        className="site-filters__search"
+                        type="search"
+                        icon="search"
+                        label="Search"
+                        value={query}
+                        onChange={(v) => setQuery(v)}
+                        placeholder="Title, venue or co-author"
+                    />
+                    <Select
+                        label="Type"
+                        value={type}
+                        onChange={(v) => setType(v as PublicationType | '')}
+                        options={[{ value: '', label: 'All types' }, ...types.map((t) => ({ value: t, label: typeLabels[t] }))]}
+                    />
+                    <Select
+                        label="Year"
+                        value={year === '' ? '' : String(year)}
+                        onChange={(v) => setYear(v ? Number(v) : '')}
+                        options={[{ value: '', label: 'All years' }, ...years.map((y) => String(y))]}
+                    />
+                    <Select
+                        label="Sort"
+                        value={sort}
+                        onChange={(v) => setSort(v as Sort)}
+                        options={[{ value: 'newest', label: 'Newest first' }, { value: 'cited', label: 'Most cited' }]}
+                    />
+                    <Checkbox label="First author only" checked={firstAuthorOnly} onChange={(c) => setFirstAuthorOnly(c)} />
+                    {hasFilters && <Button variant="ghost" iconStart="close" onClick={reset}>Clear filters</Button>}
                 </form>
 
-                <p className="sr-only" aria-live="polite">{list.length} publications shown</p>
+                <p className="nds-visually-hidden" aria-live="polite">{list.length} publications shown</p>
 
                 {list.length === 0 ? (
-                    <p className="py-10 text-charcoal-600">
-                        No papers match these filters. <button onClick={reset} className="link">Clear the filters</button> to see all {publications.length}.
-                    </p>
+                    <EmptyState
+                        title="No papers match these filters"
+                        actions={<Button variant="secondary" onClick={reset}>Clear the filters</Button>}
+                    >
+                        Clear the filters to see all {publications.length} papers.
+                    </EmptyState>
                 ) : (
-                    <ul className="pt-6">
+                    <Rows>
                         {list.map((pub) => <PublicationEntry key={pub.id} pub={pub} citations={counts[pub.id]} />)}
-                    </ul>
+                    </Rows>
                 )}
             </Section>
         </>
-    );
-}
-
-function Select({ label, value, onChange, children }: { label: string; value: string; onChange: (v: string) => void; children: React.ReactNode }) {
-    return (
-        <label>
-            <span className="block text-sm text-charcoal-600 mb-1">{label}</span>
-            <select
-                value={value}
-                onChange={(e) => onChange(e.target.value)}
-                className="rounded-md border border-charcoal-300 bg-white px-3 py-2 text-[0.95rem] focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-600/25"
-            >
-                {children}
-            </select>
-        </label>
     );
 }
 
@@ -152,7 +140,7 @@ function Authors({ authors }: { authors: string[] }) {
         <>
             {authors.map((author, i) => (
                 <span key={author}>
-                    {author === ME ? <strong className="font-semibold text-ink">{author}</strong> : author}
+                    {author === ME ? <strong className="text-text">{author}</strong> : author}
                     {i < authors.length - 1 ? ', ' : ''}
                 </span>
             ))}
@@ -171,52 +159,43 @@ function PublicationEntry({ pub, citations }: { pub: Publication; citations?: nu
             meta={
                 <>
                     <span className="block">{pub.year}</span>
-                    <span className="block">{typeLabels[pub.type]}</span>
-                    {citations != null && <span className="block" title="Crossref citation count">{citations} {citations === 1 ? 'citation' : 'citations'}</span>}
+                    <span className="block font-normal">{typeLabels[pub.type]}</span>
+                    {citations != null && <span className="block font-normal" title="Crossref citation count">{citations} {citations === 1 ? 'citation' : 'citations'}</span>}
                 </>
             }
+            title={url ? <Anchor href={url}>{pub.title}</Anchor> : pub.title}
         >
-            <h3 className="text-lg font-semibold leading-snug">
-                {url ? <a href={url} target="_blank" rel="noopener noreferrer" className="hover:text-teal-700">{pub.title}</a> : pub.title}
-            </h3>
-            <p className="mt-1 text-sm text-charcoal-600"><Authors authors={pub.authors} /></p>
-            <p className="mt-1 text-sm font-serif italic text-charcoal-700">
-                {pub.venue}
-                {pub.volume && <span className="not-italic">, {pub.volume}{pub.issue && `(${pub.issue})`}</span>}
-                {pub.pages && <span className="not-italic">, pp. {pub.pages}</span>}
+            <p className="nds-body-sm nds-text-muted"><Authors authors={pub.authors} /></p>
+            <p className="nds-body-sm">
+                <em>{pub.venue}</em>
+                {pub.volume && <>, {pub.volume}{pub.issue && `(${pub.issue})`}</>}
+                {pub.pages && <>, pp. {pub.pages}</>}
             </p>
-            {pub.details && <p className="text-sm text-charcoal-500">{pub.details}</p>}
-            {pub.award && <p className="mt-1 text-sm font-semibold text-coral-600">{pub.award}</p>}
+            {pub.details && <p className="nds-body-sm nds-text-muted">{pub.details}</p>}
+            {pub.award && <Award>{pub.award}</Award>}
 
-            <div className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-sm">
-                <button onClick={() => setOpen((o) => !o)} aria-expanded={open} className="link">
+            <div className="flex flex-wrap items-center gap-x-2 gap-y-1 -ml-3">
+                <Button variant="ghost" size="sm" iconEnd={open ? 'chevron-up' : 'chevron-down'} onClick={() => setOpen((o) => !o)} aria-expanded={open}>
                     {open ? 'Hide summary' : 'Summary'}
-                </button>
-                <button onClick={() => setCite((c) => (c ? null : 'apa'))} aria-expanded={Boolean(cite)} className="link">
+                </Button>
+                <Button variant="ghost" size="sm" iconEnd={cite ? 'chevron-up' : 'quote'} onClick={() => setCite((c) => (c ? null : 'apa'))} aria-expanded={Boolean(cite)}>
                     {cite ? 'Hide citation' : 'Cite'}
-                </button>
-                {url && <a href={url} target="_blank" rel="noopener noreferrer" className="link">DOI {pub.doi}</a>}
+                </Button>
+                {url && <Link href={url} className="ml-3 nds-body-sm">DOI {pub.doi}</Link>}
             </div>
 
-            {open && <p className="mt-3 prose-body text-base max-w-measure">{pub.abstract}</p>}
+            {open && <p className="nds-body max-w-measure">{pub.abstract}</p>}
 
             {cite && (
-                <div className="mt-3 rounded-md border border-rule bg-sand-50 p-3">
-                    <div className="flex flex-wrap items-center gap-2 mb-2" role="group" aria-label="Citation format">
-                        {(['apa', 'bibtex'] as const).map((f) => (
-                            <button
-                                key={f}
-                                onClick={() => setCite(f)}
-                                aria-pressed={cite === f}
-                                className={cn('px-2.5 py-1 rounded-sm text-sm', cite === f ? 'bg-ink text-white' : 'text-charcoal-600 hover:text-ink')}
-                            >
-                                {f === 'apa' ? 'APA' : 'BibTeX'}
-                            </button>
-                        ))}
-                        <span className="flex-1" />
-                        <CopyButton text={citeText} label="Copy" />
-                    </div>
-                    <pre className="text-xs font-mono whitespace-pre-wrap break-words leading-relaxed text-charcoal-800">{citeText}</pre>
+                <div className="flex flex-col gap-3">
+                    <SegmentedControl
+                        label="Citation format"
+                        size="sm"
+                        value={cite}
+                        onChange={(v) => setCite(v as 'apa' | 'bibtex')}
+                        options={[{ value: 'apa', label: 'APA' }, { value: 'bibtex', label: 'BibTeX' }]}
+                    />
+                    <CodeBlock className="site-codeblock--wrap" label={cite === 'apa' ? 'APA' : 'BibTeX'} code={citeText} />
                 </div>
             )}
         </Row>
@@ -235,8 +214,9 @@ function CopyButton({ text, label }: { text: string; label: string }) {
         }
     };
     return (
-        <button onClick={copy} className="btn-line py-1.5" aria-live="polite">
-            {copied ? 'Copied' : label}
-        </button>
+        <>
+            <Button variant="secondary" iconStart={copied ? 'check' : 'copy'} onClick={copy}>{copied ? 'Copied' : label}</Button>
+            <span className="nds-visually-hidden" aria-live="polite">{copied ? 'BibTeX copied' : ''}</span>
+        </>
     );
 }

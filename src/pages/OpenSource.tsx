@@ -1,9 +1,10 @@
 import { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Badge, Figure, List, ListItem, Skeleton } from '@nirmal/design-system-react';
+import { Anchor, ButtonLink, Link } from '@/components/ds/links';
 import { imageSrc } from '@/data/media';
 import { useLightbox, type LightboxItem } from '@/components/media/lightboxContext';
 import RelatedLinks from '@/components/media/RelatedLinks';
-import { PageHeader, Row, Section, Facts } from '@/components/ui/Page';
+import { PageHeader, Row, Rows, Section, Facts } from '@/components/ui/Page';
 
 interface Tool {
     id: string;
@@ -199,35 +200,34 @@ export default function OpenSource() {
             </PageHeader>
 
             <Section title="Tools and platforms" note={`${tools.length} projects`}>
-                <ul>
+                <ul className="site-tools">
                     {tools.map((tool) => (
-                        <li key={tool.id} className="grid gap-5 md:grid-cols-[minmax(0,1fr)_16rem] py-8 border-b border-rule first:pt-0 last:border-b-0">
-                            <div className="min-w-0">
-                                <h3 className="text-2xl font-semibold tracking-tight">
-                                    <Link to={`/projects/${tool.id}`} className="hover:text-teal-700">{tool.name}</Link>
-                                </h3>
-                                <p className="mt-1 text-sm text-charcoal-600">
-                                    {tool.description}. Started {tool.year}
-                                    {tool.status === 'coming-soon' ? ', still in development' : tool.status === 'beta' ? ', in beta' : ''}.
-                                </p>
-                                <p className="mt-3 prose-body text-base max-w-measure">{tool.fullDescription}</p>
-                                <Facts className="mt-4" items={tool.stats} />
-                                <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm">
-                                    <Link to={`/projects/${tool.id}`} className="btn-line py-1.5" aria-label={`Details for ${tool.name}`}>Details</Link>
-                                    {tool.links.map((l) => (
-                                        <a key={l.url} href={l.url} target="_blank" rel="noopener noreferrer" className="link">{l.label}</a>
-                                    ))}
+                        <li key={tool.id} className="site-tool">
+                            <div className="min-w-0 flex flex-col gap-3">
+                                <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                                    <h3 className="nds-h3">
+                                        <Anchor href={`/projects/${tool.id}`} className="site-title-link">{tool.name}</Anchor>
+                                    </h3>
+                                    {tool.status === 'coming-soon' && <Badge tone="warning">In development</Badge>}
+                                    {tool.status === 'beta' && <Badge tone="info">Beta</Badge>}
+                                </div>
+                                <p className="nds-body-sm nds-text-muted">{tool.description}. Started {tool.year}.</p>
+                                <p className="nds-body max-w-measure">{tool.fullDescription}</p>
+                                <Facts items={tool.stats} />
+                                <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+                                    <ButtonLink href={`/projects/${tool.id}`} variant="secondary" size="sm" aria-label={`Details for ${tool.name}`}>Details</ButtonLink>
+                                    {tool.links.map((l) => <Link key={l.url} href={l.url}>{l.label}</Link>)}
                                 </div>
                             </div>
                             {tool.image && (
-                                <button
-                                    type="button"
-                                    onClick={() => openShot(tool)}
-                                    className="self-start block w-full aspect-[16/10] overflow-hidden rounded-sm bg-sand-100 ring-1 ring-rule cursor-zoom-in"
-                                    aria-label={`Enlarge screenshot of ${tool.name}`}
-                                >
-                                    <img src={imageSrc(tool.image, true)} alt={`${tool.name} screenshot`} loading="lazy" className="w-full h-full object-cover object-top" />
-                                </button>
+                                <Figure
+                                    className="self-start site-shot"
+                                    src={imageSrc(tool.image, true)}
+                                    alt={`${tool.name} screenshot`}
+                                    ratio="16 / 10"
+                                    onZoom={() => openShot(tool)}
+                                    zoomLabel={`Enlarge screenshot of ${tool.name}`}
+                                />
                             )}
                         </li>
                     ))}
@@ -235,30 +235,32 @@ export default function OpenSource() {
             </Section>
 
             <Section title="Humanitarian projects" note="From my time at Build Change">
-                <ul>
+                <Rows>
                     {contributions.map((c) => (
-                        <Row key={c.name} meta={c.org}>
-                            <h3 className="text-xl font-semibold">
-                                <Link to={`/projects/${c.name.toLowerCase()}`} className="hover:text-teal-700">{c.name}</Link>
-                            </h3>
-                            <p className="mt-1 text-sm text-charcoal-600">{c.role}</p>
-                            <p className="mt-2 text-charcoal-700 max-w-measure">{c.desc}</p>
-                            <RelatedLinks ids={c.links} variant="pills" label="Links" className="mt-3" />
+                        <Row
+                            key={c.name}
+                            meta={c.org}
+                            title={<Anchor href={`/projects/${c.name.toLowerCase()}`}>{c.name}</Anchor>}
+                            sub={c.role}
+                        >
+                            <p className="max-w-measure">{c.desc}</p>
+                            <RelatedLinks ids={c.links} variant="pills" label="Links" />
                         </Row>
                     ))}
-                </ul>
+                </Rows>
             </Section>
 
             <Section title="Prototypes" note="Mixed reality experiments and smaller tools">
-                <ul className="grid gap-x-8 sm:grid-cols-2">
+                <List className="site-list-2">
                     {experiments.map((x) => (
-                        <li key={x.name} className="py-3 border-b border-rule">
-                            <Link to={`/projects/${x.name.toLowerCase()}`} className="font-semibold break-words hover:text-teal-700">{x.name}</Link>
-                            <span className="ml-2 text-xs text-charcoal-500">{x.lang}</span>
-                            <p className="text-sm text-charcoal-600">{x.desc}</p>
-                        </li>
+                        <ListItem
+                            key={x.name}
+                            title={<Anchor href={`/projects/${x.name.toLowerCase()}`} className="site-title-link break-words">{x.name}</Anchor>}
+                            sub={x.desc}
+                            meta={x.lang}
+                        />
                     ))}
-                </ul>
+                </List>
             </Section>
 
             <Section
@@ -266,28 +268,27 @@ export default function OpenSource() {
                 note={repos ? 'Read from GitHub when the page loads' : failed ? 'GitHub could not be reached' : 'Loading from GitHub'}
             >
                 {failed ? (
-                    <p className="text-charcoal-600">
+                    <p className="nds-text-muted">
                         GitHub didn't respond, so this list is empty for now.{' '}
-                        <a href="https://github.com/nirmalbrj7?tab=repositories" target="_blank" rel="noopener noreferrer" className="link">See all repositories on GitHub</a>.
+                        <Link href="https://github.com/nirmalbrj7?tab=repositories">See all repositories on GitHub</Link>.
                     </p>
                 ) : (
-                    <ul aria-busy={repos === null}>
+                    <List aria-busy={repos === null}>
                         {repos === null && Array.from({ length: 4 }).map((_, i) => (
-                            <li key={i} className="py-3 border-b border-rule"><div className="h-4 w-1/3 rounded-sm bg-sand-100" /></li>
+                            <ListItem key={i} title={<Skeleton width="40%" />} sub={<Skeleton width="70%" height={12} />} />
                         ))}
                         {repos?.map((r) => (
-                            <li key={r.name} className="py-3 border-b border-rule last:border-b-0 flex flex-wrap items-baseline gap-x-4 gap-y-1">
-                                <a href={r.html_url} target="_blank" rel="noopener noreferrer" className="font-semibold break-all hover:text-teal-700">{r.name}</a>
-                                {r.description && <span className="text-sm text-charcoal-600 min-w-0">{r.description}</span>}
-                                <span className="ml-auto text-xs text-charcoal-500 tabular-nums">
-                                    {[r.language, r.stargazers_count > 0 ? `${r.stargazers_count} stars` : null, `updated ${timeAgo(r.pushed_at)}`].filter(Boolean).join(', ')}
-                                </span>
-                            </li>
+                            <ListItem
+                                key={r.name}
+                                title={<Anchor href={r.html_url} className="site-title-link break-all">{r.name}</Anchor>}
+                                sub={r.description ?? undefined}
+                                meta={[r.language, r.stargazers_count > 0 ? `${r.stargazers_count} stars` : null, `updated ${timeAgo(r.pushed_at)}`].filter(Boolean).join(', ')}
+                            />
                         ))}
-                    </ul>
+                    </List>
                 )}
-                <p className="mt-8 text-charcoal-700">
-                    If you'd like to work on one of these together, <Link to="/contact" className="link">get in touch</Link>.
+                <p>
+                    If you'd like to work on one of these together, <Link href="/contact">get in touch</Link>.
                 </p>
             </Section>
         </>

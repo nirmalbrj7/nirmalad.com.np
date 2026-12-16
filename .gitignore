@@ -132,3 +132,6 @@ todo.md
 *.njsproj
 *.sln
 *.sw?
+
+# Vendored design system build (synced by scripts/sync-design-system.mjs)
+!vendor/nirmal-design-system/*/dist/

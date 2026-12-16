@@ -1,7 +1,6 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
-import { createPortal } from 'react-dom';
+import { useEffect, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { cn } from '@/lib/utils';
+import { CommandPalette as DsCommandPalette, type CommandGroup, type CommandItem } from '@nirmal/design-system-react';
 import { allProjects } from '@/data/projects';
 import { publications } from '@/data/publications';
 import { links, formatLinkDate } from '@/data/links';
@@ -105,12 +104,19 @@ function search(index: Entry[], query: string): Entry[] {
     return [...groups.values()].flat();
 }
 
+const groupIcon: Record<Group, string> = {
+    Pages: 'file',
+    'Case studies': 'book',
+    Projects: 'folder',
+    Teaching: 'notebook',
+    Publications: 'quote',
+    'Press and links': 'external',
+};
+
+/** Site search in the design system's CommandPalette. Ctrl or Cmd+K, or /, opens it. */
 export default function CommandPalette() {
     const [open, setOpen] = useState(false);
     const [query, setQuery] = useState('');
-    const [active, setActive] = useState(0);
-    const inputRef = useRef<HTMLInputElement>(null);
-    const listRef = useRef<HTMLUListElement>(null);
     const navigate = useNavigate();
     const index = useMemo(buildIndex, []);
     const results = useMemo(() => search(index, query), [index, query]);
@@ -134,95 +140,48 @@ export default function CommandPalette() {
     }, []);
 
     useEffect(() => {
-        if (open) {
-            setQuery('');
-            setActive(0);
-            requestAnimationFrame(() => inputRef.current?.focus());
-        }
+        if (open) setQuery('');
     }, [open]);
 
-    useEffect(() => setActive(0), [query]);
+    const byId = useMemo(() => new Map(index.map((e) => [e.id, e])), [index]);
 
-    useEffect(() => {
-        listRef.current?.querySelector(`[data-index="${active}"]`)?.scrollIntoView({ block: 'nearest' });
-    }, [active]);
+    // Results come back with each group already contiguous.
+    const groups: CommandGroup[] = [];
+    for (const e of results) {
+        let g = groups[groups.length - 1];
+        if (!g || g.label !== e.group) {
+            g = { label: e.group, items: [] };
+            groups.push(g);
+        }
+        g.items.push({
+            id: e.id,
+            title: e.title,
+            sub: e.href ? [e.subtitle, 'opens in a new tab'].filter(Boolean).join(', ') : e.subtitle,
+            icon: groupIcon[e.group],
+            href: e.href,
+        });
+    }
 
-    const choose = (entry: Entry) => {
+    const choose = (item: CommandItem) => {
+        const entry = byId.get(item.id);
         setOpen(false);
+        if (!entry) return;
         if (entry.href) window.open(entry.href, '_blank', 'noopener,noreferrer');
         else if (entry.to) navigate(entry.to);
     };
 
-    const onInputKey = (e: React.KeyboardEvent) => {
-        if (e.key === 'ArrowDown') { e.preventDefault(); setActive((a) => Math.min(a + 1, results.length - 1)); }
-        else if (e.key === 'ArrowUp') { e.preventDefault(); setActive((a) => Math.max(a - 1, 0)); }
-        else if (e.key === 'Enter' && results[active]) { e.preventDefault(); choose(results[active]); }
-        else if (e.key === 'Escape') setOpen(false);
-    };
-
-    let lastGroup: Group | null = null;
-
-    if (!open) return null;
-
-    return createPortal(
-        <div
-            className="fixed inset-0 z-[90] flex items-start justify-center px-4 pt-[12vh] bg-ink/40"
-            onMouseDown={(e) => { if (e.target === e.currentTarget) setOpen(false); }}
-        >
-            <div role="dialog" aria-modal="true" aria-label="Search the site" className="w-full max-w-2xl rounded-md bg-white shadow-xl ring-1 ring-rule overflow-hidden">
-                <div className="flex items-center gap-3 px-5 border-b border-rule">
-                    <label htmlFor="palette-input" className="text-sm text-charcoal-500 shrink-0">Search</label>
-                    <input
-                        id="palette-input"
-                        ref={inputRef}
-                        value={query}
-                        onChange={(e) => setQuery(e.target.value)}
-                        onKeyDown={onInputKey}
-                        placeholder="Projects, courses, papers"
-                        className="flex-1 py-4 text-base bg-transparent focus:outline-none text-ink placeholder:text-charcoal-400"
-                        role="combobox"
-                        aria-expanded="true"
-                        aria-controls="palette-results"
-                        aria-activedescendant={results[active] ? `palette-${results[active].id}` : undefined}
-                    />
-                    <button onClick={() => setOpen(false)} className="text-sm text-charcoal-500 hover:text-ink">Close</button>
-                </div>
-
-                <ul id="palette-results" ref={listRef} role="listbox" aria-label="Results" className="max-h-[55vh] overflow-y-auto py-2">
-                    {results.length === 0 && (
-                        <li className="px-5 py-10 text-sm text-charcoal-600">Nothing on the site matches “{query}”. Try a shorter word.</li>
-                    )}
-                    {results.map((entry, i) => {
-                        const header = entry.group !== lastGroup ? entry.group : null;
-                        lastGroup = entry.group;
-                        return (
-                            <li key={entry.id} role="presentation">
-                                {header && <p className="px-5 pt-3 pb-1 text-xs font-semibold text-charcoal-500">{header}</p>}
-                                <button
-                                    id={`palette-${entry.id}`}
-                                    data-index={i}
-                                    role="option"
-                                    aria-selected={i === active}
-                                    onMouseMove={() => setActive(i)}
-                                    onClick={() => choose(entry)}
-                                    className={cn('w-full flex items-baseline gap-3 px-5 py-2 text-left border-l-2', i === active ? 'bg-sand-50 border-teal-600' : 'border-transparent')}
-                                >
-                                    <span className="min-w-0 flex-1">
-                                        <span className="block text-sm font-semibold text-ink truncate">{entry.title}</span>
-                                        {entry.subtitle && <span className="block text-xs text-charcoal-500 truncate">{entry.subtitle}</span>}
-                                    </span>
-                                    {entry.href && <span className="shrink-0 text-xs text-charcoal-500">Opens in a new tab</span>}
-                                </button>
-                            </li>
-                        );
-                    })}
-                </ul>
-
-                <p className="hidden sm:block px-5 py-2.5 border-t border-rule text-xs text-charcoal-500">
-                    Use the arrow keys to move, Enter to open, Esc to close.
-                </p>
-            </div>
-        </div>,
-        document.body,
+    return (
+        <DsCommandPalette
+            open={open}
+            onClose={() => setOpen(false)}
+            label="Search the site"
+            inputLabel="Search the site"
+            placeholder="Projects, courses, papers"
+            query={query}
+            onQueryChange={setQuery}
+            groups={groups}
+            onSelect={choose}
+            emptyText={<>Nothing on the site matches “{query}”. Try a shorter word.</>}
+        />
     );
 }

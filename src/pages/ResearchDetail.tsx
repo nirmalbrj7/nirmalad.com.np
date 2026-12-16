@@ -1,11 +1,14 @@
 import { useEffect } from 'react';
-import { useParams, Navigate, Link } from 'react-router-dom';
+import { useParams, Navigate } from 'react-router-dom';
+import { Breadcrumbs, Card, CardBody, List, ListItem, Step, StepList } from '@nirmal/design-system-react';
+import { Anchor, Link } from '@/components/ds/links';
+import { useSpaCapture } from '@/components/ds/spa';
 import { videosFor, type LinkTopic } from '@/data/links';
 import { photos, type Photo } from '@/data/media';
 import PhotoGallery from '@/components/media/PhotoGallery';
 import VideoShelf from '@/components/media/VideoShelf';
 import RelatedLinks from '@/components/media/RelatedLinks';
-import { Container, Facts, PageHeader, Row, Section } from '@/components/ui/Page';
+import { Award, Container, Facts, PageHeader, Row, Rows, Section } from '@/components/ui/Page';
 
 interface ResearchProject {
     id: string;
@@ -261,6 +264,7 @@ const projects: Record<string, ResearchProject> = {
 export default function ResearchDetail() {
     const { projectId } = useParams<{ projectId: string }>();
     const project = projectId && Object.prototype.hasOwnProperty.call(projects, projectId) ? projects[projectId] : null;
+    const spa = useSpaCapture();
 
     useEffect(() => {
         if (project) document.title = `${project.title} | Nirmal Adhikari`;
@@ -273,26 +277,24 @@ export default function ResearchDetail() {
 
     return (
         <article>
-            <Container className="pt-10 md:pt-14">
-                <Link to="/research" className="text-sm link">Back to research</Link>
-            </Container>
-            <PageHeader title={project.title}>
+            <PageHeader
+                title={project.title}
+                overline={project.date}
+                above={<Breadcrumbs onClickCapture={spa} items={[{ label: 'Research', href: '/research' }, { label: project.title }]} />}
+            >
                 <p>{project.subtitle}.</p>
-                <p className="font-sans text-base text-charcoal-600">{project.organization}. {project.location}. {project.date}.</p>
+                <p className="nds-body">{project.organization}. {project.location}.</p>
             </PageHeader>
 
-            <Container className="-mt-2 pb-10 md:pb-14">
+            <Container className="site-stats">
                 <Facts
-                    className="gap-x-10 gap-y-4 text-base"
-                    items={project.stats.map((s) => ({
-                        label: s.label,
-                        value: <>{s.value}{s.change && <span className="block text-sm font-normal text-charcoal-500">{s.change}</span>}</>,
-                    }))}
+                    grid
+                    items={project.stats.map((s) => ({ label: s.label, value: s.value, note: s.change }))}
                 />
             </Container>
 
             <Section title="The problem">
-                <div className="prose-body max-w-measure space-y-4">
+                <div className="prose-body max-w-measure">
                     <p>{project.story.hook}</p>
                     <p>{project.story.challenge}</p>
                 </div>
@@ -301,92 +303,89 @@ export default function ResearchDetail() {
             <Section title="What we did">
                 <p className="prose-body max-w-measure">{project.story.approach}</p>
                 {project.methodology && (
-                    <ol className="mt-8 grid gap-6 sm:grid-cols-2 max-w-4xl">
+                    <StepList className="max-w-measure">
                         {project.methodology.map((m) => (
-                            <li key={m.step} className="border-t-2 border-ink pt-3">
-                                <p className="font-semibold"><span className="tabular-nums text-charcoal-500 mr-2">{m.step}</span>{m.title}</p>
-                                <p className="mt-1 text-charcoal-700">{m.description}</p>
-                            </li>
+                            <Step key={m.step} title={m.title}><p className="nds-text-muted">{m.description}</p></Step>
                         ))}
-                    </ol>
+                    </StepList>
                 )}
-                <p className="mt-8 text-sm text-charcoal-600">Built with {project.technologies.join(', ')}.</p>
+                <p className="nds-body-sm nds-text-muted">Built with {project.technologies.join(', ')}.</p>
             </Section>
 
             <Section title="What came of it">
-                <div className="prose-body max-w-measure space-y-4">
+                <div className="prose-body max-w-measure">
                     <p>{project.story.results}</p>
                     <p>{project.story.impact}</p>
                 </div>
                 {project.takeaways && (
-                    <dl className="mt-8 grid gap-6 sm:grid-cols-2 max-w-4xl">
+                    <div className="grid gap-4 sm:grid-cols-2 max-w-4xl">
                         {project.takeaways.map((t) => (
-                            <div key={t.title}>
-                                <dt className="font-semibold">{t.title}</dt>
-                                <dd className="mt-1 text-charcoal-700">{t.description}</dd>
-                            </div>
+                            <Card key={t.title} variant="flat"><CardBody className="gap-1">
+                                <h3 className="nds-body font-bold">{t.title}</h3>
+                                <p className="nds-text-muted">{t.description}</p>
+                            </CardBody></Card>
                         ))}
-                    </dl>
+                    </div>
                 )}
                 {project.awards?.map((a) => (
-                    <p key={a.title} className="mt-6 text-charcoal-700"><span className="font-semibold text-coral-600">{a.title}.</span> {a.description}</p>
+                    <div key={a.title} className="flex flex-col gap-2">
+                        <Award>{a.title}</Award>
+                        <p className="max-w-measure">{a.description}</p>
+                    </div>
                 ))}
             </Section>
 
             <Section title="Timeline">
-                <ol>
+                <Rows ordered>
                     {project.timeline.map((t) => (
-                        <Row key={t.phase + t.date} meta={t.date}>
-                            <p className={t.milestone ? 'font-semibold' : 'font-medium'}>{t.phase}</p>
-                            <p className="text-charcoal-700">{t.description}</p>
+                        <Row key={t.phase + t.date} meta={t.date} title={t.phase} milestone={t.milestone}>
+                            <p className="nds-text-muted">{t.description}</p>
                         </Row>
                     ))}
-                </ol>
+                </Rows>
             </Section>
 
             {(videos.length > 0 || gallery.length > 0) && (
                 <Section title={gallery.length > 0 ? 'Photos and video' : 'Video'}>
-                    {videos.length > 0 && <VideoShelf videos={videos} className="mb-10" />}
-                    {gallery.length > 0 && <PhotoGallery photos={gallery} columns={3} />}
+                    {videos.length > 0 && <VideoShelf videos={videos} />}
+                    {gallery.length > 0 && <PhotoGallery photos={gallery} label={`${project.title} photos`} />}
                 </Section>
             )}
 
             <Section title="People">
-                <ul className="grid gap-x-8 gap-y-3 sm:grid-cols-2 max-w-4xl">
+                <List className="site-list-2 max-w-4xl">
                     {project.team.map((m) => (
-                        <li key={m.name}>
-                            <span className="font-semibold">{m.name}</span>
-                            <span className="block text-sm text-charcoal-600">{m.role}</span>
-                        </li>
+                        <ListItem key={m.name} title={m.name} sub={m.role} />
                     ))}
-                </ul>
+                </List>
                 {project.affiliations && (
-                    <p className="mt-6 text-sm text-charcoal-600">Institutions on the paper: {project.affiliations.join(', ')}.</p>
+                    <p className="nds-body-sm nds-text-muted">Institutions on the paper: {project.affiliations.join(', ')}.</p>
                 )}
             </Section>
 
             {project.publications.length > 0 && (
                 <Section title="Publications">
-                    <ul className="space-y-3">
+                    <List>
                         {project.publications.map((p) => (
-                            <li key={p.title}>
-                                {p.link ? <a href={p.link} target="_blank" rel="noopener noreferrer" className="font-semibold hover:text-teal-700">{p.title}</a> : <span className="font-semibold">{p.title}</span>}
-                                <span className="block text-sm font-serif italic text-charcoal-700">{p.venue}</span>
-                            </li>
+                            <ListItem
+                                key={p.title}
+                                title={p.link ? <Anchor href={p.link} className="site-title-link">{p.title}</Anchor> : p.title}
+                                sub={<em>{p.venue}</em>}
+                            />
                         ))}
-                    </ul>
+                    </List>
                 </Section>
             )}
 
             <Section title="Links">
-                <ul className="space-y-1">
+                <ul className="flex flex-col gap-2">
                     {project.relatedLinks.map((l) => (
-                        <li key={l.url}><a href={l.url} target="_blank" rel="noopener noreferrer" className="link">{l.title}</a></li>
+                        <li key={l.url}><Link href={l.url}>{l.title}</Link></li>
                     ))}
                 </ul>
                 {project.topic && (
-                    <div className="mt-8">
-                        <h3 className="font-semibold mb-3">Press and other coverage</h3>
+                    <div className="flex flex-col gap-3">
+                        <h3 className="nds-h4">Press and other coverage</h3>
                         <RelatedLinks topic={project.topic} variant="list" excludeVideos />
                     </div>
                 )}

@@ -1,7 +1,3 @@
-import {
-    Layers, Zap, Smartphone, HardHat, LandPlot, Building2,
-    Globe, BookOpen, Landmark, ScanFace, type LucideIcon,
-} from 'lucide-react';
 import type { LinkTopic } from './links';
 import { photos, type Photo } from './media';
 
@@ -25,7 +21,8 @@ export interface Project {
     impact: string;
     stats: ProjectStat[];
     tags: string[];
-    icon: LucideIcon;
+    /** Design system icon name */
+    icon: string;
     /** Press, records and repos about the project (ids in data/links), most important first */
     coverage?: string[];
     topic?: LinkTopic;
@@ -81,7 +78,7 @@ export const projectCategories: ProjectCategory[] = [
                     { label: 'Value chain', value: '6 steps', source: 'bctap-site' },
                 ],
                 tags: ['Info Management', 'Offline-First', 'Workflow'],
-                icon: Layers,
+                icon: 'layers',
                 coverage: ['bctap-site', 'video-bctap', 'bctap-ios', 'bctap-android', 'buildchange-technology'],
                 videoId: 'i2C4f3fzVOo',
                 topic: 'bctap',
@@ -103,7 +100,7 @@ export const projectCategories: ProjectCategory[] = [
                     { label: 'Users', value: '2,000+' },
                 ],
                 tags: ['Web Platform', 'Housing Recovery', 'Cisco Foundation'],
-                icon: Building2,
+                icon: 'building',
                 coverage: ['buildchange-technology'],
                 stages: [
                     { name: 'Enrolment', detail: 'Register households and check eligibility for the programme.' },
@@ -137,7 +134,7 @@ export const projectCategories: ProjectCategory[] = [
                     { label: 'Housing hit', value: '~90%', source: 'hrp-dominica' },
                 ],
                 tags: ['MIS', 'World Bank', 'Crisis Recovery'],
-                icon: HardHat,
+                icon: 'building',
                 coverage: ['worldbank-dominica-mis', 'hrp-dominica', 'video-dominica', 'worldbank-blog-dominica'],
                 photo: photos.roseauAerial,
                 videoId: 'U9HWZtWoWas',
@@ -158,7 +155,7 @@ export const projectCategories: ProjectCategory[] = [
                     { label: 'Integrations', value: 'MVCT + MiCasa', source: 'buildchange-colombia-2021' },
                 ],
                 tags: ['Technical Strategy', 'Government', 'Field Data'],
-                icon: Globe,
+                icon: 'globe',
                 coverage: ['buildchange-colombia-2021'],
                 photo: photos.bogota,
                 topic: 'colombia',
@@ -186,7 +183,7 @@ export const projectCategories: ProjectCategory[] = [
                     { label: 'Training images', value: '2,000+', source: 'ibm-newsroom-top5' },
                 ],
                 tags: ['AI', 'Call for Code', 'IBM Watson'],
-                icon: ScanFace,
+                icon: 'scan',
                 coverage: ['prnewswire-cfc2018', 'ibm-newsroom-top5', 'github-pd3r', 'video-pd3r', 'buildchange-nepal-5yrs'],
                 photo: photos.pd3rFieldFront,
                 videoId: 'mVkjJx_Ko3k',
@@ -209,7 +206,7 @@ export const projectCategories: ProjectCategory[] = [
                     { label: 'License', value: 'Apache-2.0', source: 'github-isac-simo' },
                 ],
                 tags: ['Open Source', 'Computer Vision', 'IBM'],
-                icon: Zap,
+                icon: 'lightbulb',
                 coverage: ['lf-isac-simo', 'video-isac-simo', 'github-isac-simo', 'site-isac-simo'],
                 photo: photos.isacOverview,
                 videoId: '145ytpzG3I8',
@@ -240,7 +237,7 @@ export const projectCategories: ProjectCategory[] = [
                     { label: 'Build seasons', value: '3', source: 'buildchange-stfc' },
                 ],
                 tags: ['Monitoring', 'Data Viz', 'MIS'],
-                icon: LandPlot,
+                icon: 'map',
                 coverage: ['buildchange-stfc', 'video-nepal-homes'],
                 topic: 'stfc',
                 photo: photos.nuwakotAfterQuake,
@@ -260,7 +257,7 @@ export const projectCategories: ProjectCategory[] = [
                     { label: 'Programme', value: '2018–21', source: 'buildchange-stfc' },
                 ],
                 tags: ['Community', 'Advisory', 'Field Work'],
-                icon: HardHat,
+                icon: 'building',
                 coverage: ['buildchange-stfc', 'buildchange-nepal-5yrs', 'video-nepal-homes'],
                 photo: photos.nuwakotRebuild,
                 videoId: '3a-H0eqdUws',
@@ -281,7 +278,7 @@ export const projectCategories: ProjectCategory[] = [
                     { label: 'Compliance', value: '95%' },
                 ],
                 tags: ['Mobile App', 'Compliance', 'Field Ops'],
-                icon: Smartphone,
+                icon: 'smartphone',
             },
             {
                 id: 'cbt',
@@ -298,7 +295,7 @@ export const projectCategories: ProjectCategory[] = [
                     { label: 'Districts', value: '12' },
                 ],
                 tags: ['EdTech', 'Training', 'Offline-First'],
-                icon: BookOpen,
+                icon: 'book',
             },
         ],
     },
@@ -323,7 +320,7 @@ export const projectCategories: ProjectCategory[] = [
                     { label: 'Languages', value: '5' },
                 ],
                 tags: ['Mobile', 'Education', 'Multi-Region'],
-                icon: Smartphone,
+                icon: 'smartphone',
                 coverage: ['myrepublica-surakshit-ghar', 'buildchange-nepal-5yrs'],
                 topic: 'surakshit-ghar',
             },
@@ -342,7 +339,7 @@ export const projectCategories: ProjectCategory[] = [
                     { label: 'Users', value: '25K+' },
                 ],
                 tags: ['GIS', 'Risk Mapping', 'React Native'],
-                icon: LandPlot,
+                icon: 'map',
             },
             {
                 id: 'eklephat-vr',
@@ -359,7 +356,7 @@ export const projectCategories: ProjectCategory[] = [
                     { label: 'Donors', value: '20+' },
                 ],
                 tags: ['VR', 'Immersive', 'Storytelling'],
-                icon: Layers,
+                icon: 'layers',
                 coverage: ['buildchange-eklephat'],
                 topic: 'eklephat',
             },
@@ -386,7 +383,7 @@ export const projectCategories: ProjectCategory[] = [
                     { label: 'Countries', value: '2' },
                 ],
                 tags: ['Microfinance', 'Policy', 'Strategy'],
-                icon: Landmark,
+                icon: 'building',
             },
             {
                 id: 'website',
@@ -403,7 +400,7 @@ export const projectCategories: ProjectCategory[] = [
                     { label: 'Languages', value: '3' },
                 ],
                 tags: ['Product Mgmt', 'Web Design', 'Branding'],
-                icon: Globe,
+                icon: 'globe',
                 website: [{ label: 'buildchange.org', url: 'https://buildchange.org/' }],
             },
         ],

@@ -1,0 +1,19 @@
+{
+  "name": "@nirmal/design-system-react",
+  "version": "0.6.0",
+  "description": "React components for the Nirmal Design System: all 64 components with the same markup, classes and accessibility as the CSS library, in every theme.",
+  "type": "module",
+  "license": "UNLICENSED",
+  "sideEffects": false,
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ]
+}

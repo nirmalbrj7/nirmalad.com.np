@@ -1,10 +1,10 @@
 import { useMemo, useState } from 'react';
-import { Link } from 'react-router-dom';
-import { cn } from '@/lib/utils';
+import { Accordion, AccordionItem, Badge, Button, Card, CardBody, EmptyState, Figure, List, ListItem, Select, TextField } from '@nirmal/design-system-react';
+import { Anchor, Link } from '@/components/ds/links';
 import { courses, institutions, institutionById, type Course } from '@/data/teaching';
 import { imageSrc } from '@/data/media';
 import { creditText } from '@/components/media/lightboxContext';
-import { PageHeader, Row, Section } from '@/components/ui/Page';
+import { PageHeader, Row, Rows, Section } from '@/components/ui/Page';
 
 const education = [
     {
@@ -37,8 +37,6 @@ const memberships = [
     'Project Management Professional (PMP), PMI',
 ];
 
-const fieldClass = 'rounded-md border border-charcoal-300 bg-white px-3 py-2 text-[0.95rem] focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-600/25';
-
 export default function Academic() {
     const [query, setQuery] = useState('');
     const [inst, setInst] = useState('');
@@ -70,147 +68,153 @@ export default function Academic() {
             </PageHeader>
 
             <Section title="This term" note={auafNow[0]?.term}>
-                <div className="grid gap-10 lg:grid-cols-2">
-                    <div>
-                        <h3 className="font-semibold">American University of Afghanistan</h3>
-                        <p className="text-sm text-charcoal-600">Adjunct lecturer, teaching online from Halifax</p>
-                        <ul className="mt-4 space-y-5">
+                <div className="grid gap-6 lg:grid-cols-2">
+                    <Card><CardBody className="gap-4">
+                        <div>
+                            <h3 className="nds-h4">American University of Afghanistan</h3>
+                            <p className="nds-body-sm nds-text-muted">Adjunct lecturer, teaching online from Halifax</p>
+                        </div>
+                        <ul className="flex flex-col gap-5">
                             {auafNow.map((c) => (
-                                <li key={c.id}>
-                                    <p className="text-lg font-semibold leading-snug">{c.title}</p>
-                                    <p className="mt-1 text-charcoal-700">{c.description}</p>
-                                    <p className="mt-1 text-sm text-charcoal-500">Covers {c.topics.join(', ')}.</p>
+                                <li key={c.id} className="flex flex-col gap-1">
+                                    <p className="nds-body font-bold">{c.title}</p>
+                                    <p>{c.description}</p>
+                                    <p className="nds-body-sm nds-text-muted">Covers {c.topics.join(', ')}.</p>
                                 </li>
                             ))}
                         </ul>
-                        <p className="mt-5 text-sm text-charcoal-600">
+                        <p className="nds-body-sm nds-text-muted">
                             I also taught Fundamentals of Networking and Telecommunications there in Spring 2026.
                         </p>
-                    </div>
-                    <div>
-                        <h3 className="font-semibold">University of the People</h3>
-                        <p className="text-sm text-charcoal-600">Volunteer instructor at a tuition-free online university</p>
-                        <ul className="mt-4 divide-y divide-rule border-y border-rule">
+                    </CardBody></Card>
+                    <Card><CardBody className="gap-4">
+                        <div>
+                            <h3 className="nds-h4">University of the People</h3>
+                            <p className="nds-body-sm nds-text-muted">Volunteer instructor at a tuition-free online university</p>
+                        </div>
+                        <List>
                             {uopNow.map((c) => (
-                                <li key={c.id} className="py-2.5 flex gap-3">
-                                    {c.code && <span className="w-16 shrink-0 text-sm text-charcoal-500 tabular-nums">{c.code}</span>}
-                                    <span className="font-semibold">{c.title}</span>
-                                </li>
+                                <ListItem key={c.id} title={c.title} lead={c.code ? <span className="nds-caption nds-text-muted site-code">{c.code}</span> : undefined} />
                             ))}
-                        </ul>
-                        <p className="mt-5 text-sm text-charcoal-600">I also work as a teaching assistant at Dalhousie alongside my PhD research.</p>
-                    </div>
+                        </List>
+                        <p className="nds-body-sm nds-text-muted">I also work as a teaching assistant at Dalhousie alongside my PhD research.</p>
+                    </CardBody></Card>
                 </div>
             </Section>
 
             <Section title="Where I teach">
-                <ul>
+                <Rows>
                     {institutions.map((i) => {
                         const count = courses.filter((c) => c.institution === i.id).length;
                         return (
                             <Row key={i.id} meta={i.period}>
                                 <div className="grid gap-5 sm:grid-cols-[minmax(0,1fr)_11rem]">
-                                    <div>
-                                        <h3 className="text-lg font-semibold leading-snug">
-                                            {i.url ? <a href={i.url} target="_blank" rel="noopener noreferrer" className="hover:text-teal-700">{i.name}</a> : i.name}
+                                    <div className="flex flex-col gap-2 items-start">
+                                        <h3 className="nds-entry__title">
+                                            {i.url ? <Anchor href={i.url}>{i.name}</Anchor> : i.name}
                                         </h3>
-                                        <p className="text-sm text-charcoal-600">{i.role}, {i.mode.toLowerCase()}, {i.location}</p>
-                                        <p className="mt-2 text-charcoal-700 max-w-measure">{i.blurb}</p>
-                                        <button
+                                        <p className="nds-entry__sub">{i.role}, {i.mode.toLowerCase()}, {i.location}</p>
+                                        <p className="max-w-measure">{i.blurb}</p>
+                                        <Button
+                                            variant="ghost"
+                                            size="sm"
+                                            className="-ml-3"
+                                            iconEnd="arrow-down"
                                             onClick={() => { reset(); setInst(i.id); document.getElementById('courses')?.scrollIntoView({ block: 'start' }); }}
-                                            className="mt-2 text-sm link"
                                         >
                                             See the {count} {count === 1 ? 'course' : 'courses'}
-                                        </button>
+                                        </Button>
                                     </div>
                                     {i.photo && (
-                                        <figure className="hidden sm:block">
-                                            <img src={imageSrc(i.photo.id, true)} alt={i.photo.alt} loading="lazy" className="w-full aspect-[4/3] object-cover rounded-sm ring-1 ring-rule" />
-                                            <figcaption className="mt-1 text-[11px] text-charcoal-500 leading-tight">
-                                                Photo: <a href={i.photo.credit.source} target="_blank" rel="noopener noreferrer" className="hover:underline">{creditText(i.photo)}</a>
-                                            </figcaption>
-                                        </figure>
+                                        <Figure
+                                            className="hidden sm:flex"
+                                            src={imageSrc(i.photo.id, true)}
+                                            alt={i.photo.alt}
+                                            ratio="4 / 3"
+                                            credit={<>Photo: <Anchor href={i.photo.credit.source}>{creditText(i.photo)}</Anchor></>}
+                                        />
                                     )}
                                 </div>
                             </Row>
                         );
                     })}
-                </ul>
+                </Rows>
             </Section>
 
             <Section title="All courses" id="courses" note={`${filtered.length} of ${courses.length} shown`}>
-                <form role="search" onSubmit={(e) => e.preventDefault()} className="flex flex-wrap items-end gap-x-4 gap-y-3 pb-6 border-b border-rule">
-                    <label className="flex-1 min-w-[12rem]">
-                        <span className="block text-sm text-charcoal-600 mb-1">Search</span>
-                        <input type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Course, code or topic" className={cn(fieldClass, 'w-full placeholder:text-charcoal-400')} />
-                    </label>
-                    <label>
-                        <span className="block text-sm text-charcoal-600 mb-1">Institution</span>
-                        <select value={inst} onChange={(e) => setInst(e.target.value)} className={fieldClass}>
-                            <option value="">All</option>
-                            {institutions.map((i) => <option key={i.id} value={i.id}>{i.short}</option>)}
-                        </select>
-                    </label>
-                    <label>
-                        <span className="block text-sm text-charcoal-600 mb-1">When</span>
-                        <select value={status} onChange={(e) => setStatus(e.target.value as typeof status)} className={fieldClass}>
-                            <option value="">Any time</option>
-                            <option value="current">Teaching now</option>
-                            <option value="past">Finished</option>
-                        </select>
-                    </label>
-                    <label>
-                        <span className="block text-sm text-charcoal-600 mb-1">Format</span>
-                        <select value={mode} onChange={(e) => setMode(e.target.value as typeof mode)} className={fieldClass}>
-                            <option value="">Online and in person</option>
-                            <option value="Online">Online</option>
-                            <option value="In person">In person</option>
-                        </select>
-                    </label>
-                    {hasFilters && <button type="button" onClick={reset} className="py-2 text-sm link">Clear filters</button>}
+                <form role="search" aria-label="Courses" onSubmit={(e) => e.preventDefault()} className="site-filters">
+                    <TextField
+                        className="site-filters__search"
+                        type="search"
+                        icon="search"
+                        label="Search"
+                        value={query}
+                        onChange={(v) => setQuery(v)}
+                        placeholder="Course, code or topic"
+                    />
+                    <Select
+                        label="Institution"
+                        value={inst}
+                        onChange={(v) => setInst(v)}
+                        options={[{ value: '', label: 'All' }, ...institutions.map((i) => ({ value: i.id, label: i.short }))]}
+                    />
+                    <Select
+                        label="When"
+                        value={status}
+                        onChange={(v) => setStatus(v as typeof status)}
+                        options={[{ value: '', label: 'Any time' }, { value: 'current', label: 'Teaching now' }, { value: 'past', label: 'Finished' }]}
+                    />
+                    <Select
+                        label="Format"
+                        value={mode}
+                        onChange={(v) => setMode(v as typeof mode)}
+                        options={[{ value: '', label: 'Online and in person' }, 'Online', 'In person']}
+                    />
+                    {hasFilters && <Button variant="ghost" iconStart="close" onClick={reset}>Clear filters</Button>}
                 </form>
-                <p className="sr-only" aria-live="polite">{filtered.length} courses shown</p>
+                <p className="nds-visually-hidden" aria-live="polite">{filtered.length} courses shown</p>
 
                 {filtered.length === 0 ? (
-                    <p className="py-10 text-charcoal-600">
-                        No courses match these filters. <button onClick={reset} className="link">Clear the filters</button> to see all {courses.length}.
-                    </p>
+                    <EmptyState
+                        title="No courses match these filters"
+                        actions={<Button variant="secondary" onClick={reset}>Clear the filters</Button>}
+                    >
+                        Clear the filters to see all {courses.length} courses.
+                    </EmptyState>
                 ) : (
-                    <ul className="pt-6">
+                    <Accordion>
                         {filtered.map((c) => <CourseRow key={c.id} course={c} />)}
-                    </ul>
+                    </Accordion>
                 )}
             </Section>
 
             <Section title="Education">
-                <ul>
+                <Rows>
                     {education.map((e) => (
-                        <Row key={e.degree} meta={e.year}>
-                            <h3 className="text-lg font-semibold">{e.degree}</h3>
-                            <p className="text-sm text-charcoal-600">{e.institution}, {e.location}</p>
-                            <p className="mt-1 text-charcoal-700">{e.detail}</p>
+                        <Row key={e.degree} meta={e.year} title={e.degree} sub={`${e.institution}, ${e.location}`}>
+                            <p>{e.detail}</p>
                         </Row>
                     ))}
-                </ul>
-                <p className="mt-6 text-charcoal-700">
-                    My PhD research is described on the <Link to="/research" className="link">research page</Link>, and
-                    the papers are on the <Link to="/publications" className="link">publications page</Link>.
+                </Rows>
+                <p>
+                    My PhD research is described on the <Link href="/research">research page</Link>, and
+                    the papers are on the <Link href="/publications">publications page</Link>.
                 </p>
             </Section>
 
             <Section title="Service and memberships">
                 <div className="grid gap-10 md:grid-cols-2">
-                    <div>
-                        <h3 className="font-semibold">Web chair, ACM SUI and ACM VRST 2025</h3>
-                        <p className="text-sm text-charcoal-600">Both held in Montréal in November 2025</p>
-                        <ul className="mt-3 space-y-1">
-                            <li><a href="https://sui.acm.org/2025/committee-members/index.html" target="_blank" rel="noopener noreferrer" className="link">SUI 2025 committee</a>, Spatial User Interaction, 10 to 11 November</li>
-                            <li><a href="https://vrst.acm.org/vrst2025/index.php/committee/" target="_blank" rel="noopener noreferrer" className="link">VRST 2025 committee</a>, Virtual Reality Software and Technology, 12 to 14 November</li>
+                    <div className="flex flex-col gap-2">
+                        <h3 className="nds-h4">Web chair, ACM SUI and ACM VRST 2025</h3>
+                        <p className="nds-body-sm nds-text-muted">Both held in Montréal in November 2025</p>
+                        <ul className="flex flex-col gap-1">
+                            <li><Link href="https://sui.acm.org/2025/committee-members/index.html">SUI 2025 committee</Link>, Spatial User Interaction, 10 to 11 November</li>
+                            <li><Link href="https://vrst.acm.org/vrst2025/index.php/committee/">VRST 2025 committee</Link>, Virtual Reality Software and Technology, 12 to 14 November</li>
                         </ul>
                     </div>
-                    <div>
-                        <h3 className="font-semibold">Memberships and certification</h3>
-                        <ul className="mt-3 space-y-1 list-disc pl-5 marker:text-charcoal-400">
+                    <div className="flex flex-col gap-2">
+                        <h3 className="nds-h4">Memberships and certification</h3>
+                        <ul className="site-bullets site-bullets--body">
                             {memberships.map((m) => <li key={m}>{m}</li>)}
                         </ul>
                     </div>
@@ -223,29 +227,27 @@ export default function Academic() {
 function CourseRow({ course: c }: { course: Course }) {
     const inst = institutionById[c.institution];
     return (
-        <Row meta={<>{c.term}{c.status === 'current' && <span className="block text-coral-600 font-semibold">Teaching now</span>}</>}>
-            <details className="group">
-                <summary className="cursor-pointer list-none [&::-webkit-details-marker]:hidden">
-                    <span className="text-lg font-semibold leading-snug group-hover:text-teal-700">{c.title}</span>
-                    <span className="block text-sm text-charcoal-600">
-                        {[inst.short, c.code, c.role, c.mode].filter(Boolean).join(', ')}
+        <AccordionItem
+            title={
+                <span className="site-course">
+                    <span className="site-course__title">
+                        {c.title}
+                        {c.status === 'current' && <Badge tone="success" className="ml-2 align-middle">Teaching now</Badge>}
                     </span>
-                    <span className="mt-1 inline-block text-sm text-teal-700 underline underline-offset-2 decoration-teal-600/40">
-                        <span className="group-open:hidden">Show details</span>
-                        <span className="hidden group-open:inline">Hide details</span>
-                    </span>
-                </summary>
-                <div className="mt-3 max-w-measure space-y-3">
-                    <p className="text-charcoal-700">{c.description}</p>
-                    <p className="text-sm text-charcoal-600"><span className="font-semibold text-ink">Level:</span> {c.level}. <span className="font-semibold text-ink">Topics:</span> {c.topics.join(', ')}.</p>
-                    <div>
-                        <p className="text-sm font-semibold">What I did</p>
-                        <ul className="mt-1 list-disc pl-5 text-sm text-charcoal-700 space-y-1 marker:text-charcoal-400">
-                            {c.responsibilities.map((r) => <li key={r}>{r}</li>)}
-                        </ul>
-                    </div>
+                    <span className="site-course__meta">{[c.term, inst.short, c.code, c.role, c.mode].filter(Boolean).join(', ')}</span>
+                </span>
+            }
+        >
+            <div className="max-w-measure flex flex-col gap-3">
+                <p>{c.description}</p>
+                <p className="nds-body-sm nds-text-muted"><strong className="text-text">Level:</strong> {c.level}. <strong className="text-text">Topics:</strong> {c.topics.join(', ')}.</p>
+                <div>
+                    <p className="nds-body-sm font-bold">What I did</p>
+                    <ul className="site-bullets">
+                        {c.responsibilities.map((r) => <li key={r}>{r}</li>)}
+                    </ul>
                 </div>
-            </details>
-        </Row>
+            </div>
+        </AccordionItem>
     );
 }

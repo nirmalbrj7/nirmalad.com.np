@@ -28,7 +28,7 @@ export function photoToItem(p: Photo): LightboxItem {
         src: imageSrc(p.id),
         thumb: imageSrc(p.id, true),
         alt: p.alt,
-        eyebrow: [p.place, p.year].filter(Boolean).join(' · '),
+        eyebrow: [p.place, p.year].filter(Boolean).join(', '),
         caption: p.caption,
         credit: { text: creditText(p), href: p.credit.source, licenseHref: p.credit.licenseUrl },
     };

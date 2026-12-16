@@ -1,0 +1,2 @@
+/* Tailwind's reset loads first so the design system's styles win over it. */
+@tailwind base;
