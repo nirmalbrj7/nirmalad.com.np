@@ -1,4 +1,60 @@
 {
+  "nirmal-design-system": {
+    "name": "Nirmal Design System",
+    "kind": "Open-source design system",
+    "summary": "One component library with five themes: Ichimatsu, Fuji, Asanoha, Homura and NewHope. Each theme supports Day, Night, Evening and Bright Sun. Ichimatsu is used on this portfolio and in QuikToolbox.",
+    "useCases": [
+      "Switch themes and modes in the live playground to compare component behavior and appearance.",
+      "Build an interface with shared tokens, controls and themed icons. Use the Figma variable export or the Tailwind preset to share the same tokens.",
+      "Use the stylesheet with plain HTML and JavaScript, or build the React, Vue or Angular adapters from the source repository."
+    ],
+    "stack": [
+      "CSS custom properties",
+      "JavaScript",
+      "React",
+      "Vue",
+      "Angular"
+    ],
+    "start": "Choose a theme in the playground. To run it locally, clone the repository, run npm ci and npm run build, then serve the generated site directory. For a plain HTML integration, copy the selected theme bundle from dist into your project.",
+    "example": "<link rel=\"stylesheet\" href=\"./dist/ichimatsu/ichimatsu.css\">\n<button class=\"nds-btn nds-btn--primary\" type=\"button\">Save</button>",
+    "notes": "The project is licensed under Apache 2.0. Third-party fonts keep their own licenses. The HTML example does not require an npm-published package.",
+    "links": [
+      [
+        "Open the playground",
+        "https://design-system.nirmalad.com.np/"
+      ],
+      [
+        "View source",
+        "https://github.com/nirmalbrj7/NirmalDesignSystem"
+      ],
+      [
+        "Framework guides",
+        "https://github.com/nirmalbrj7/NirmalDesignSystem/tree/main/packages#readme"
+      ],
+      [
+        "Apache License 2.0",
+        "https://github.com/nirmalbrj7/NirmalDesignSystem/blob/main/LICENSE"
+      ],
+      [
+        "Contribute",
+        "https://github.com/nirmalbrj7/NirmalDesignSystem/blob/main/CONTRIBUTING.md"
+      ],
+      [
+        "Get support",
+        "https://github.com/nirmalbrj7/NirmalDesignSystem/blob/main/SUPPORT.md"
+      ]
+    ],
+    "media": [
+      {
+        "src": "/images/product-nirmal-design-system.webp",
+        "alt": "Nirmal Design System playground in Ichimatsu Day mode"
+      },
+      {
+        "src": "/images/product-nirmal-design-system-night.webp",
+        "alt": "Component previews in Fuji Night mode"
+      }
+    ]
+  },
   "quiktoolbox": {
     "name": "QuikToolbox",
     "kind": "Web utility suite",

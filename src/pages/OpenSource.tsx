@@ -22,6 +22,24 @@ interface Tool {
 
 const tools: Tool[] = [
     {
+        id: 'nirmal-design-system',
+        name: 'Nirmal Design System',
+        description: 'Reusable web components and design tokens',
+        fullDescription: 'The component library behind this portfolio and QuikToolbox. Try five themes and four appearance modes, with examples for HTML, React, Vue and Angular.',
+        tags: ['design system', 'web components', 'design tokens'],
+        links: [
+            { label: 'Live playground', url: 'https://design-system.nirmalad.com.np/', primary: true },
+            { label: 'GitHub', url: 'https://github.com/nirmalbrj7/NirmalDesignSystem' },
+        ],
+        stats: [
+            { label: 'Themes', value: '5' },
+            { label: 'Appearance modes', value: '4' },
+        ],
+        year: '2026',
+        status: 'active',
+        image: 'product-nirmal-design-system',
+    },
+    {
         id: 'quiktoolbox',
         name: 'QuikToolbox',
         description: 'Small web tools for everyday file and data jobs',
@@ -193,8 +211,8 @@ export default function OpenSource() {
         <>
             <PageHeader title="Open source">
                 <p>
-                    Tools I build and publish in my own time: browser extensions in the Chrome Web Store, a package
-                    on npm and a spatial computing platform. I also contributed to two humanitarian projects now
+                    Tools I build and publish in my own time: a design system, browser extensions, a calendar package
+                    and a spatial computing platform. I also contributed to two humanitarian projects now
                     hosted by the Linux Foundation. Each project has its own page with details and setup notes.
                 </p>
             </PageHeader>

@@ -3,85 +3,181 @@
     
     <url>
         <loc>https://nirmalad.com.np/</loc>
-        <lastmod>2026-09-29T00:46:20.226Z</lastmod>
+        <lastmod>2026-12-22T01:22:58.634Z</lastmod>
         <changefreq>weekly</changefreq>
         <priority>1.0</priority>
     </url>
     <url>
         <loc>https://nirmalad.com.np/research</loc>
-        <lastmod>2026-09-29T00:46:20.227Z</lastmod>
+        <lastmod>2026-12-22T01:22:58.639Z</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.8</priority>
     </url>
     <url>
         <loc>https://nirmalad.com.np/research/ar-narratives</loc>
-        <lastmod>2026-09-29T00:46:20.227Z</lastmod>
+        <lastmod>2026-12-22T01:22:58.639Z</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.8</priority>
     </url>
     <url>
         <loc>https://nirmalad.com.np/research/pd3r</loc>
-        <lastmod>2026-09-29T00:46:20.227Z</lastmod>
+        <lastmod>2026-12-22T01:22:58.639Z</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.8</priority>
     </url>
     <url>
         <loc>https://nirmalad.com.np/research/isac-simo</loc>
-        <lastmod>2026-09-29T00:46:20.227Z</lastmod>
+        <lastmod>2026-12-22T01:22:58.639Z</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.8</priority>
     </url>
     <url>
         <loc>https://nirmalad.com.np/research/bctap</loc>
-        <lastmod>2026-09-29T00:46:20.227Z</lastmod>
+        <lastmod>2026-12-22T01:22:58.639Z</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.8</priority>
     </url>
     <url>
         <loc>https://nirmalad.com.np/academic</loc>
-        <lastmod>2026-09-29T00:46:20.227Z</lastmod>
+        <lastmod>2026-12-22T01:22:58.639Z</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.8</priority>
     </url>
     <url>
         <loc>https://nirmalad.com.np/publications</loc>
-        <lastmod>2026-09-29T00:46:20.227Z</lastmod>
+        <lastmod>2026-12-22T01:22:58.639Z</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.8</priority>
     </url>
     <url>
         <loc>https://nirmalad.com.np/projects</loc>
-        <lastmod>2026-09-29T00:46:20.227Z</lastmod>
+        <lastmod>2026-12-22T01:22:58.639Z</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://nirmalad.com.np/projects/nirmal-design-system</loc>
+        <lastmod>2026-12-22T01:22:58.639Z</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://nirmalad.com.np/projects/quiktoolbox</loc>
+        <lastmod>2026-12-22T01:22:58.639Z</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://nirmalad.com.np/projects/spatialos</loc>
+        <lastmod>2026-12-22T01:22:58.639Z</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://nirmalad.com.np/projects/nepali-date</loc>
+        <lastmod>2026-12-22T01:22:58.639Z</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://nirmalad.com.np/projects/blanktab</loc>
+        <lastmod>2026-12-22T01:22:58.639Z</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://nirmalad.com.np/projects/blanktab/privacy/</loc>
+        <lastmod>2026-12-22T01:22:58.639Z</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://nirmalad.com.np/projects/cleantabs</loc>
+        <lastmod>2026-12-22T01:22:58.639Z</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://nirmalad.com.np/projects/easyapply</loc>
+        <lastmod>2026-12-22T01:22:58.639Z</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://nirmalad.com.np/projects/pd3r</loc>
+        <lastmod>2026-12-22T01:22:58.639Z</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://nirmalad.com.np/projects/isac-simo</loc>
+        <lastmod>2026-12-22T01:22:58.639Z</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://nirmalad.com.np/projects/hololens2-handinteraction</loc>
+        <lastmod>2026-12-22T01:22:58.639Z</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://nirmalad.com.np/projects/hololens-pullpush</loc>
+        <lastmod>2026-12-22T01:22:58.639Z</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://nirmalad.com.np/projects/hololens-qr-read</loc>
+        <lastmod>2026-12-22T01:22:58.639Z</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://nirmalad.com.np/projects/easysharedspace</loc>
+        <lastmod>2026-12-22T01:22:58.639Z</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://nirmalad.com.np/projects/clipboard-intelligence</loc>
+        <lastmod>2026-12-22T01:22:58.639Z</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://nirmalad.com.np/projects/daily-quotes</loc>
+        <lastmod>2026-12-22T01:22:58.639Z</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.8</priority>
     </url>
     <url>
         <loc>https://nirmalad.com.np/open-source</loc>
-        <lastmod>2026-09-29T00:46:20.227Z</lastmod>
+        <lastmod>2026-12-22T01:22:58.639Z</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.8</priority>
     </url>
     <url>
         <loc>https://nirmalad.com.np/blog</loc>
-        <lastmod>2026-09-29T00:46:20.227Z</lastmod>
+        <lastmod>2026-12-22T01:22:58.639Z</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.8</priority>
     </url>
     <url>
         <loc>https://nirmalad.com.np/recognition</loc>
-        <lastmod>2026-09-29T00:46:20.227Z</lastmod>
+        <lastmod>2026-12-22T01:22:58.639Z</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.8</priority>
     </url>
     <url>
         <loc>https://nirmalad.com.np/contact</loc>
-        <lastmod>2026-09-29T00:46:20.227Z</lastmod>
+        <lastmod>2026-12-22T01:22:58.639Z</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.8</priority>
     </url>
     <url>
         <loc>https://nirmalad.com.np/cv</loc>
-        <lastmod>2026-09-29T00:46:20.227Z</lastmod>
+        <lastmod>2026-12-22T01:22:58.639Z</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.8</priority>
     </url>

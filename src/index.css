@@ -97,3 +97,8 @@ p { text-wrap: pretty; }
 .site-course__meta { color: var(--nds-text-muted); font-size: 14px; line-height: 20px; font-weight: 400; }
 
 .site-stats { padding-block: var(--nds-space-6) var(--nds-space-10); }
+
+/* Keep the footer's auto-sized grid track inside narrow viewports. */
+@media (max-width: 1023px) {
+  .nds-footer__inner { grid-template-columns: minmax(0, 1fr); }
+}
